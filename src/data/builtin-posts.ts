@@ -156,7 +156,99 @@ Under the hood App Loka is a fast single-page app: React with Vite for the inter
 
 If something is missing from the library, a link has gone stale, or you would like an app reviewed, use the contact button in the header or the social links in the footer. We read them.`;
 
+
+const comparison = `Not all download sites are built the same way, and the differences matter more than the look of the page. This is a plain side-by-side of App Loka and the kinds of sites people usually end up on when they search for an app or a game — the official stores, classic APK download sites, "modded" download sites, and file-host pages.
+
+The other columns describe **typical** traits, not every site in that group: a clean APK site exists, and so does a sloppy official listing. Treat it as a checklist of things to look at, not as a verdict on a particular address.
+
+![The App Loka library](/blog/site-library.webp)
+
+## The comparison table
+
+|  | **App Loka** | Official stores | APK download sites | "Modded" app sites |
+| --- | --- | --- | --- | --- |
+| **Who serves the file** | The original source — we host nothing | The store itself | Their own server, often a re-upload | Their own server, patched files |
+| **Account needed** | No | Yes (Google / Apple account) | Usually no | Usually no |
+| **Trackers and analytics** | None | Store-level profiling and ad IDs | Usually several ad and analytics scripts | Often many, plus aggressive ad networks |
+| **IP and visit logs** | Not kept | Kept by the store | Often kept | Often kept |
+| **Ads** | One site-wide tag; nothing inside articles or on the action buttons | Promoted placements only | Banner stacks and interstitials | Redirects that fire on every tap |
+| **Search** | In-browser, typo-tolerant, Ctrl/⌘ + K, no history stored | Store search, personalised to the account | Basic title search | Basic title search |
+| **Ratings** | From this site's own raters; an editorial score is labelled | Store-wide average | Often copied from the store | Inflated, or hidden |
+| **The download button** | A plain link to the source, opens in a new tab | In-app install | Several look-alike buttons | Several look-alike buttons |
+| **Who checks the link** | A person, before an item goes up | Automated checks plus a policy team | Varies | Rarely |
+
+## Reading the table
+
+### Official stores
+
+The official store is the safest place to get an app, and for a mainstream title it is the right answer. The trade-offs are the ones nobody advertises: an account is required, the store profile follows the device, and anything the store's policy forbids simply is not there — which is exactly why so many people search elsewhere for a tool, a region-locked game or an older version.
+
+### Classic APK download sites
+
+These host the files themselves. That means the file is on their server, they can re-upload it as they like, and the page carrying it has to pay for itself: banner stacks, interstitials, and a download counter padded by bots. Some of them are careful and long-running; most are not.
+
+### "Modded" app sites
+
+The promise is a premium feature for free. The page dresses itself up as a download page but is usually an ad funnel — several buttons, only one of which does anything, and a redirect that fires on every tap. Because the file is patched by someone other than the developer, there is no way for you to check what was changed.
+
+### File-host pages
+
+A link to a file host is not a download page, it is a locker. You get a countdown, a captcha, an offer to "speed up" the transfer, and occasionally the wrong file. Nothing tells you who uploaded it.
+
+### App Loka
+
+App Loka is a **catalogue**, not a host. Each entry is one page with the details we could verify: what the item is, its platform and version, its type, where the link goes, and what other people here rated it. The **Download**, **Website** and **How to use** buttons are plain links that open the original source in a new tab.
+
+Because we do not host files, we cannot scan what you download — and we say so instead of implying otherwise. What we can do is refuse to bury a link under a fake button, and remove an entry when its link stops pointing where it should.
+
+## Where App Loka is weaker
+
+A fair comparison has to include this part too:
+
+- **We cannot promise a link is permanent.** If the source moves the file, the button points at nothing until the entry is updated.
+- **The catalogue is small.** It is the list from the channel, not a scraped mirror of a store.
+- **The ratings are few.** With no accounts and no sign-up, only a handful of people rate each item, so a 5.0 out of two ratings is not a store-wide score.
+- **There is no auto-update.** Nothing here installs or updates an app for you.
+- **We do not verify the binary.** We verify the destination, not the file.
+
+## A 30-second test for any download page
+
+Run this on App Loka too — it should pass:
+
+1. **Count the buttons.** One action, one button. Several big "DOWNLOAD" buttons on a page is the classic sign of an ad farm.
+2. **Read the destination.** Long-press or hover a button and look at the address. It should be the store or the developer, not a redirect.
+3. **Check what it asks you to install first.** A "downloader app" or a browser extension before the file is a red flag.
+4. **Look for an account or a card.** A free download that wants either is not free.
+5. **Check for tracking scripts.** A page that loads more ad networks than content is using your visit as the product.
+
+## The short version
+
+Use the official store when the app is there and the price is fair. When it is not — a tool the channel covered, a game that left the store, a region-locked release — use a site that tells you plainly where the link goes, and check that destination yourself. That is the only promise App Loka makes.
+
+For the full tour of this site, read [Inside App Loka](/blog/inside-app-loka), and for the wording we hold ourselves to, see the [Terms & Conditions](/terms) and [Privacy Policy](/privacy).`;
 export const BUILTIN_POSTS: Blog[] = [
+  {
+    id: 'app-loka-vs-download-sites',
+    title: 'App Loka vs other download sites: an honest comparison',
+    slug: 'app-loka-vs-download-sites',
+    excerpt: 'A side-by-side table of App Loka and the kinds of sites people end up on instead — official stores, APK sites, modded download pages and file hosts — plus where this site is weaker.',
+    image: '/blog/site-library.webp',
+    category: 'Comparison',
+    tags: 'comparison, App Loka, download sites, safety, table',
+    author: 'App Loka',
+    publishDate: '2026-12-21',
+    seoTitle: 'App Loka vs other download sites: an honest comparison',
+    seoDescription: 'App Loka compared with official stores, APK download sites, modded app pages and file hosts: hosting, accounts, tracking, ads, search, ratings and who checks the link.',
+    content: comparison,
+    contentFormat: 'markdown',
+    seoKeywords: 'App Loka comparison, APK sites, download sites, safe download, app library',
+    ogImage: '/blog/site-library.webp',
+    noindex: false,
+    published: true,
+    featured: true,
+    updatedAt: '2026-12-21T00:00:00.000Z',
+    status: 'published',
+  },
   {
     id: 'about-app-loka',
     title: 'Inside App Loka: everything this website does',
