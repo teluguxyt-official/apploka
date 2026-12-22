@@ -21,8 +21,9 @@ import BlogPost from './pages/BlogPost';
 import Privacy from './pages/Privacy';
 import Disclaimer from './pages/Disclaimer';
 import Maintenance from './pages/Maintenance';
+import Terms from './pages/Terms';
+import SearchPage from './pages/SearchPage';
 import { ListingsProvider, useSite } from './data/listings';
-import { track } from './lib/firebase';
 import AdminApp from './admin/AdminApp';
 import SideRail from './components/SideRail';
 import { PUBLIC_PAGES } from './lib/seo';
@@ -49,8 +50,9 @@ const Home = () => (
 
 function StaticSeo({ pathname }: { pathname: string }) {
   const page = PUBLIC_PAGES.find((p) => p.path === pathname);
-  const known = !!page || pathname === '/';
-  useSeo(known ? pathname : '/', pathname.startsWith('/item/') || pathname.startsWith('/blog/') ? null
+  const isSearch = pathname === '/search';
+  const known = !!page || pathname === '/' || isSearch;
+  useSeo(known ? pathname : '/', pathname.startsWith('/item/') || pathname.startsWith('/blog/') || isSearch ? null
     : { title: page?.title ?? '', description: page?.description, noindex: !known });
   return null;
 }
@@ -74,7 +76,6 @@ function Shell() {
     // Re-measure once the listing data and images have settled the layout.
     useEffect(() => { refreshScroll(); }, [loading]);
 
-  useEffect(() => { if (!pathname.startsWith('/item/') && !pathname.startsWith('/blog/')) track('view', pathname); }, [pathname]);
   const withRail = /^\/(products|apps|games|blog|item)(\/|$)/.test(pathname);
   if (!loading && settings.maintenanceEnabled) return <Maintenance settings={settings} />;
 
@@ -100,6 +101,8 @@ function Shell() {
                 <Route path="/blog/:slug" element={<BlogPost />} />
                 <Route path="/privacy" element={<Privacy />} />
                 <Route path="/disclaimer" element={<Disclaimer />} />
+                <Route path="/terms" element={<Terms />} />
+                <Route path="/search" element={<SearchPage />} />
                 <Route path="*" element={<Home />} />
               </Routes>
             </div>

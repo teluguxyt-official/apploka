@@ -1,4 +1,3 @@
-import { SealCheck, DownloadSimple, Eye, GlobeHemisphereWest, Moon, MagnifyingGlass, ShieldCheck, DeviceMobile } from '@/components/icons';
 import Reveal from './Reveal';
 
 const steps = [
@@ -7,15 +6,11 @@ const steps = [
   { n: '03', title: 'Download, play or preview', desc: 'Use the buttons shown for each item. They only appear when a real link exists.' },
 ];
 
-const features = [
-  { Icon: SealCheck, title: 'Curated listings', desc: 'Every item is added and reviewed by the channel team.' },
-  { Icon: DownloadSimple, title: 'Direct downloads', desc: 'Clear download buttons that link to the official source.' },
-  { Icon: Eye, title: 'Previews & web play', desc: 'Try games and web apps in your browser before installing.' },
-  { Icon: MagnifyingGlass, title: 'Fast search', desc: 'Find anything instantly, filtered by category.' },
-  { Icon: DeviceMobile, title: 'Built for phones', desc: 'Designed mobile-first, and it works just as well on desktop.' },
-  { Icon: Moon, title: 'Dark by design', desc: 'One focused, low-glare theme that is easy on the eyes.' },
-  { Icon: ShieldCheck, title: 'Honest disclaimers', desc: 'Prediction content is clearly marked as informational only.' },
-  { Icon: GlobeHemisphereWest, title: 'Free to use', desc: 'No account or sign-up needed to browse and download.' },
+const principles = [
+  { n: '01', title: 'Hand-picked, not scraped', desc: 'Every app, game and product is added and checked by the channel team before it appears here.' },
+  { n: '02', title: 'Straight to the source', desc: 'Each button opens the official destination. We never mirror files or wrap links in redirects.' },
+  { n: '03', title: 'No tracking, no accounts', desc: 'Search runs in your browser and we do not store page views, IP addresses or profiles.' },
+  { n: '04', title: 'Clear about the limits', desc: 'Prediction and investment content is labelled as information — never as advice or a promise.' },
 ];
 
 export function Overview() {
@@ -52,17 +47,17 @@ export function Features() {
     <section className="section border-t border-foreground/[0.06]">
       <Reveal>
         <p className="eyebrow">Why App Loka</p>
-        <h2 className="section-title">Simple, safe and fast.</h2>
+        <h2 className="section-title">Simple, honest and fast.</h2>
       </Reveal>
-      <div className="mt-10 grid grid-cols-1 gap-x-14 sm:grid-cols-2">
-        {features.map(({ Icon, title, desc }) => (
-          <Reveal key={title}>
-            <div className="flex gap-4 border-t border-foreground/[0.08] py-6">
-              <Icon className="mt-0.5 h-[18px] w-[18px] shrink-0 text-primary" />
-              <div>
-                <p className="font-medium">{title}</p>
-                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{desc}</p>
+      <div className="mt-12 grid gap-x-12 gap-y-10 sm:grid-cols-2">
+        {principles.map(({ n, title, desc }) => (
+          <Reveal key={n}>
+            <div className="border-t border-foreground/[0.1] pt-5">
+              <div className="flex items-baseline gap-4">
+                <span className="font-mono text-[11px] text-primary">{n}</span>
+                <p className="text-[17px] font-semibold tracking-tight">{title}</p>
               </div>
+              <p className="mt-2 pl-9 text-sm leading-relaxed text-muted-foreground">{desc}</p>
             </div>
           </Reveal>
         ))}

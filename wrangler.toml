@@ -1,10 +1,12 @@
 #:schema node_modules/wrangler/config-schema.json
 name = "apploka"
 compatibility_date = "2026-07-01"
+compatibility_flags = ["nodejs_compat"]
+main = "src/server/index.ts"
 
-# App Loka is a single-page app: the build writes index.html and its assets to
-# ./dist, served as Workers Static Assets with an SPA fallback so client-side
-# routes such as /apps or /item/<id> answer index.html on a hard reload.
+# The Worker serves /api/*, /sitemap.xml and the security headers, and passes
+# every other request to the built single-page app in ./dist/client.
 [assets]
-directory = "./dist"
+directory = "./dist/client"
+binding = "ASSETS"
 not_found_handling = "single-page-application"

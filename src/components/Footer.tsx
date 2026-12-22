@@ -66,9 +66,11 @@ export default function Footer() {
         <Col title="Resources" rows={[['Blog', '/blog'], ['FAQ', '/#faq']]} />
         <div className="flex flex-col gap-3">
           <p className={heading}>Legal</p>
+          <Link to="/terms" className={linkCls}>Terms &amp; Conditions</Link>
           <Link to="/privacy" className={linkCls}>Privacy Policy</Link>
           <Link to="/disclaimer" className={linkCls}>Disclaimer</Link>
           <button onClick={openDisclaimer} className={`text-left ${linkCls}`}>Safety notice</button>
+          <Link to="/search" className={linkCls}>Search</Link>
           {settings.contactEmail && <a href={`mailto:${settings.contactEmail}`} className={linkCls}>Contact</a>}
         </div>
       </div>

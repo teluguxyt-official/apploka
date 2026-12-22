@@ -16,10 +16,17 @@ pnpm preview     # serve the production build
 
 ## Deploying on WebDIY
 
-This is a single-page app deployed as Workers Static Assets (`wrangler.toml` points `[assets]` at `./dist` with an SPA fallback, so client routes like `/apps` or `/item/<id>` survive a hard reload). `vite.config.ts` uses `defineStaticConfig` from `@webdiy/starter-vite-preset/static`, which keeps the WebDIY preview working.
+The app is a Vite + React single-page app with a small Hono Worker in front of it (`src/server/index.ts`), built and deployed as one unit via `@cloudflare/vite-plugin`. `vite.config.ts` uses `defineConfig` from `@webdiy/starter-vite-preset`, and `wrangler.toml` points `main` at the Worker and `[assets]` at `./dist/client` with an SPA fallback, so client routes like `/apps` or `/item/<id>` survive a hard reload.
+
+The Worker adds the security headers (CSP, HSTS, nosniff, referrer and permissions policies), serves `/api/health` and a generated `/sitemap.xml`, marks `/weback30` as `noindex`, and keeps no logs, IP addresses or request records.
+
+## Admin panel
+
+`/weback30` — sign in with an approved Google account (the `admins` collection in Firestore).
 
 ## Notes from the import
 
 - The app originally came from Zite. Its hosted image uploader (`zitejs/upload`, admin-only) is aliased to `src/lib/zite-upload-shim.ts`, which fails with a message the admin UI already handles — paste an image URL instead.
 - `sw.js` (a third-party ad service worker, never registered by the app) was not brought over.
-- `/sitemap.xml` and `/robots.txt` were Vercel serverless functions in `api/`; they were not brought over because static hosting has no function runtime. They can be served from a Worker route if needed later.
+- Visitor tracking (the Firestore `events` collection and per-item click counters) was removed: the site stores nothing about who visits or what they search.
+- `/sitemap.xml` is now served by the Worker (static pages plus published listings and posts). `robots.txt` is answered by the WebDIY platform on `website.diy` addresses.

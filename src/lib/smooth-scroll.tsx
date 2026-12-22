@@ -53,10 +53,14 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
     const onLoad = () => ScrollTrigger.refresh();
     window.addEventListener('load', onLoad);
 
+    const announce = () => window.dispatchEvent(new Event('txy-smoother-change'));
+    announce();
+
     return () => {
       window.removeEventListener('load', onLoad);
       smoother?.kill();
       smoother = null;
+      announce();
     };
   }, []);
 

@@ -13,7 +13,6 @@ import SmartImage, { Monogram } from '../components/SmartImage';
 import MediaCarousel, { toMedia } from '../components/MediaCarousel';
 import Reveal from '../components/Reveal';
 import { downloadText, fmtCount } from '../lib/schema';
-import { track } from '../lib/firebase';
 import { cn } from '@/lib/utils';
 
 function Recommended({ item, all }: { item: Listing; all: Listing[] }) {
@@ -48,7 +47,6 @@ export default function ItemDetail() {
   const { listings, loading, seo, settings } = useSite();
   const item = listings.find((l) => l.id === id);
   useSeo(`/item/${id}`, item ? itemAuto(item, siteOrigin(seo)) : loading ? null : { title: 'Not found', noindex: true });
-  useEffect(() => { if (id) track('view', `/item/${id}`, id); }, [id]);
 
   if (loading) {
     return (
@@ -133,19 +131,17 @@ export default function ItemDetail() {
             <div className="flex flex-col gap-2 sm:flex-row md:justify-end">
               {dlUrl && (
                 <Action href={dlUrl} icon={DownloadSimple} label="Download" primary
-                  onClick={() => { track('click', `/item/${item.id}`, item.id); toast.success(`Opening ${item.title} download`); }} />
+                  onClick={() => toast.success(`Opening ${item.title} download`)} />
               )}
               {item.websiteUrl && (
-                <Action href={item.websiteUrl} icon={GlobeHemisphereWest} label="Website" primary={!dlUrl}
-                  onClick={() => track('website', `/item/${item.id}`, item.id)} />
+                <Action href={item.websiteUrl} icon={GlobeHemisphereWest} label="Website" primary={!dlUrl} />
               )}
               {item.howToUrl && (
-                <Action href={item.howToUrl} icon={PlayCircle} label="How to use"
-                  onClick={() => track('howto', `/item/${item.id}`, item.id)} />
+                <Action href={item.howToUrl} icon={PlayCircle} label="How to use" />
               )}
             </div>
             <div className="flex items-center gap-3 md:justify-end">
-              <ShareButton itemId={item.id} path={`/item/${item.id}`} url={`${siteOrigin(seo)}/item/${item.id}`} image={item.icon || item.image}
+              <ShareButton url={`${siteOrigin(seo)}/item/${item.id}`} image={item.icon || item.image}
                 title={`${item.title} — ${settings.siteName}`} meta={[label, item.ratingCount ? `★ ${item.rating.toFixed(1)} (${item.ratingCount})` : '', item.platform, dl].filter(Boolean).join(' · ')}
                 text={[`${item.title} (${label}${item.ratingCount ? ` · ★ ${item.rating.toFixed(1)}/5` : ''})`, item.description.slice(0, 160),
                   [dlUrl && 'Download', item.websiteUrl && 'Website', item.howToUrl && 'How to Use'].filter(Boolean).join(' · ')].filter(Boolean).join('\n')} />

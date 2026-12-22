@@ -1,14 +1,14 @@
 import path from 'node:path';
-import { defineStaticConfig } from '@webdiy/starter-vite-preset/static';
+import { defineConfig } from '@webdiy/starter-vite-preset';
 import react from '@vitejs/plugin-react';
 
 /*
- * App Loka — a single-page Vite app backed by Firebase (Firestore + Auth).
- * No Worker code: it deploys as static assets, so it uses the static layer of
- * the WebDIY preset, which applies the preview-proxy invariants (any Host,
- * fixed port, hot updates over the page origin).
+ * App Loka — Vite + React frontend with a small Hono Worker in front of it.
+ * The frontend is a single-page app (content comes from Firebase); the Worker
+ * adds security headers, a health route and a generated sitemap, then hands
+ * every other request to the static assets.
  */
-export default defineStaticConfig({
+export default defineConfig({
   plugins: [react()],
   resolve: {
     alias: {
@@ -25,7 +25,6 @@ export default defineStaticConfig({
       'react-dom',
       'react-router-dom',
       '@tanstack/react-query',
-      'lucide-react',
       'sonner',
       'firebase/app',
       'firebase/firestore',

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Warning } from '@/components/icons';
+import { ArrowUpRight } from '@/components/icons';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import Reveal from './Reveal';
 import { useSite } from '../data/listings';
@@ -40,16 +40,37 @@ export function FAQ() {
 }
 
 export function DisclaimerCallout() {
+  const links = [
+    { to: '/terms', label: 'Terms & Conditions', desc: 'The rules for using this site, and why every link opens a third-party source.' },
+    { to: '/disclaimer', label: 'Disclaimer', desc: 'We do not host or operate the apps and games listed. Information only — you decide.' },
+    { to: '/privacy', label: 'Privacy Policy', desc: 'No analytics, no advertising profiles, no IP logging.' },
+  ];
   return (
     <section className="mx-auto max-w-6xl px-5 pb-20 md:px-8">
       <Reveal>
-        <div className="flex flex-col gap-4 rounded-md border border-foreground/[0.08] border-l-2 border-l-primary bg-card p-6 sm:flex-row sm:items-center md:p-7">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-primary/10"><Warning className="h-[18px] w-[18px] text-primary" /></div>
-          <div className="flex-1">
-            <p className="font-medium">Informational content only</p>
-            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">Prediction and investment-related tools are not financial advice and don't guarantee any result. Some content is for users aged 18+. Third-party downloads are used at your own risk.</p>
+        <div className="card overflow-hidden rounded-3xl">
+          <div className="grid gap-8 p-7 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-14 md:p-10">
+            <div>
+              <p className="eyebrow">Information centre</p>
+              <h2 className="mt-3 text-2xl font-semibold tracking-tight md:text-[32px] md:leading-[1.1]">Know what you are opening.</h2>
+              <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">
+                App Loka is an information catalogue. We do not host files or operate the apps and games listed — every download, install or play happens on the third-party site that provides it. Prediction and investment-related content is for information only, never financial advice.
+              </p>
+            </div>
+            <div className="flex flex-col">
+              {links.map((l) => (
+                <Link key={l.to} to={l.to} className="group flex items-start gap-4 border-t border-foreground/[0.08] py-4 transition-colors first:border-t-0 first:pt-0 hover:text-primary">
+                  <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-foreground/10 text-foreground/50 transition-colors group-hover:border-primary group-hover:text-primary">
+                    <ArrowUpRight weight="bold" className="h-3.5 w-3.5" />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block text-[15px] font-medium tracking-tight text-foreground transition-colors group-hover:text-primary">{l.label}</span>
+                    <span className="mt-0.5 block text-[13px] leading-relaxed text-muted-foreground">{l.desc}</span>
+                  </span>
+                </Link>
+              ))}
+            </div>
           </div>
-          <Link to="/disclaimer" className="btn-line btn-sm shrink-0">Read disclaimer</Link>
         </div>
       </Reveal>
     </section>

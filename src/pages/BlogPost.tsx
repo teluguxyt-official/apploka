@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react';
+import { useMemo } from 'react';
 import { useSeo } from '../lib/useSeo';
 import ShareButton from '../components/ShareButton';
 import { blogAuto, sanitizeHtml, siteOrigin } from '../lib/seo';
@@ -8,14 +8,11 @@ import { Markdown } from '@/components/markdown';
 import SmartImage from '@/components/SmartImage';
 import { fmtDate } from './Blog';
 import { useSite } from '../data/listings';
-import { track } from '../lib/firebase';
 
 export default function BlogPost() {
   const { slug = '' } = useParams();
   const { blogs, loading } = useSite();
   const post = loading ? undefined : blogs.find((b) => b.slug === slug || b.id === slug) ?? null;
-  const postId = post?.id;
-  useEffect(() => { if (postId) track('view', `/blog/${slug}`, postId); }, [postId, slug]);
 
   const { seo, settings } = useSite();
   useSeo(`/blog/${post?.slug ?? slug}`, post ? blogAuto(post, siteOrigin(seo), settings.siteName) : post === null ? { title: 'Post not found', noindex: true } : null);
@@ -44,7 +41,7 @@ export default function BlogPost() {
       {post.excerpt && <p className="mt-5 text-lg leading-relaxed text-foreground/60">{post.excerpt}</p>}
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-y border-foreground/[0.08] py-4">
         {post.author ? <p className="text-sm text-foreground/60">By <span className="font-medium text-foreground">{post.author}</span></p> : <span />}
-        <ShareButton itemId={post.id} path={`/blog/${post.slug}`} url={`${siteOrigin(seo)}/blog/${encodeURIComponent(post.slug)}`} image={post.image}
+        <ShareButton url={`${siteOrigin(seo)}/blog/${encodeURIComponent(post.slug)}`} image={post.image}
           title={`${post.title} — ${settings.siteName}`} meta={[post.category, 'Blog'].filter(Boolean).join(' · ')} text={post.excerpt || post.seoDescription || post.title} />
       </div>
       <SmartImage src={post.image} alt={post.title} loading="eager" className="mt-8 aspect-[16/9] w-full rounded-md border border-foreground/10 object-cover" />

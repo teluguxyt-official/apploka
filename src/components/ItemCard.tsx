@@ -4,7 +4,6 @@ import { toast } from 'sonner';
 import { Link } from 'react-router-dom';
 import { Listing, labelOf } from '../data/listings';
 import { downloadText } from '../lib/schema';
-import { track } from '../lib/firebase';
 import { cn } from '@/lib/utils';
 import SmartImage, { Monogram } from './SmartImage';
 
@@ -91,21 +90,19 @@ export default function ItemCard({ item }: { item: Listing }) {
           <div className="mt-3 flex gap-2">
             {primaryHref && (
               <button
-                onClick={() => { track('click', `/item/${item.id}`, item.id); toast.success(`Opening ${item.title} download`); open(primaryHref); }}
+                onClick={() => { toast.success(`Opening ${item.title} download`); open(primaryHref); }}
                 className="btn-red btn-sm min-w-0 flex-1"
               >
                 <DownloadSimple weight="fill" className="h-3.5 w-3.5 shrink-0" />Download
               </button>
             )}
             {item.websiteUrl && (
-              <a href={item.websiteUrl} target="_blank" rel="noopener noreferrer" aria-label={`${item.title} website`} title="Website"
-                onClick={() => track('website', `/item/${item.id}`, item.id)} className={iconBtn}>
+              <a href={item.websiteUrl} target="_blank" rel="noopener noreferrer" aria-label={`${item.title} website`} title="Website" className={iconBtn}>
                 <ArrowSquareOut className="h-4 w-4" />
               </a>
             )}
             {item.howToUrl && (
-              <a href={item.howToUrl} target="_blank" rel="noopener noreferrer" aria-label={`How to use ${item.title}`} title="How to use"
-                onClick={() => track('howto', `/item/${item.id}`, item.id)} className={iconBtn}>
+              <a href={item.howToUrl} target="_blank" rel="noopener noreferrer" aria-label={`How to use ${item.title}`} title="How to use" className={iconBtn}>
                 <PlayCircle weight="fill" className="h-4 w-4" />
               </a>
             )}

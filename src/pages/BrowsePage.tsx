@@ -4,6 +4,7 @@ import { CaretLeft, CaretRight, MagnifyingGlass, Package } from '@/components/ic
 import { useSite } from '../data/listings';
 import ItemCard, { ItemCardSkeleton } from '../components/ItemCard';
 import Reveal from '../components/Reveal';
+import { search, type SearchDoc } from '@/lib/search';
 import { cn } from '@/lib/utils';
 
 const PER_PAGE = 12;
@@ -54,16 +55,25 @@ export default function BrowsePage({ category, title, subtitle }: { category: 'A
 
   useEffect(() => { setPage(1); }, [group, sort, query]);
 
-  const list = useMemo(() => base
-    .filter((i) => group === 'All' || (group === 'Coming soon' ? i.status === 'upcoming' : i.toolType === group))
-    .filter((i) => {
-      const q = query.trim().toLowerCase();
-      if (!q) return true;
-      return `${i.title} ${i.description} ${i.platform} ${i.toolType}`.toLowerCase().includes(q);
-    })
-    .sort((a, b) => sort === 'name' ? a.title.localeCompare(b.title) : sort === 'rating' ? b.rating - a.rating
-      : sort === 'newest' ? b.updatedAt.localeCompare(a.updatedAt) : Number(b.featured) - Number(a.featured) || b.updatedAt.localeCompare(a.updatedAt)),
-  [base, group, sort, query]);
+  const docs = useMemo<SearchDoc[]>(() => base.map((l) => ({
+    key: l.id, title: l.title, subtitle: l.description,
+    body: [l.description, l.category, l.toolType, l.platform, l.itemType, l.version].join(' '),
+    type: l.category, to: `/item/${l.id}`,
+  })), [base]);
+
+  const list = useMemo(() => {
+    // Same fuzzy, typo-tolerant matcher the site search uses, with rank order.
+    const ranked = query.trim() ? search(docs, query, 200) : null;
+    const order = ranked ? new Map(ranked.map((h, i) => [h.key, i])) : null;
+    return base
+      .filter((i) => group === 'All' || (group === 'Coming soon' ? i.status === 'upcoming' : i.toolType === group))
+      .filter((i) => !order || order.has(i.id))
+      .sort((a, b) => {
+        if (order) return (order.get(a.id) ?? 0) - (order.get(b.id) ?? 0);
+        return sort === 'name' ? a.title.localeCompare(b.title) : sort === 'rating' ? b.rating - a.rating
+          : sort === 'newest' ? b.updatedAt.localeCompare(a.updatedAt) : Number(b.featured) - Number(a.featured) || b.updatedAt.localeCompare(a.updatedAt);
+      });
+  }, [base, docs, group, sort, query]);
 
   const pages = Math.max(1, Math.ceil(list.length / PER_PAGE));
   const shown = list.slice((page - 1) * PER_PAGE, page * PER_PAGE);

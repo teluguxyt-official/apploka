@@ -53,25 +53,26 @@ export default function Hero() {
     if (!el || prefersReducedMotion()) return;
 
     const ctx = gsap.context(() => {
-      gsap.set('[data-hero-copy] > *', { opacity: 0, y: 24 });
-      gsap.set('[data-hero-art]', { opacity: 0, y: 26, scale: 0.97 });
-      gsap.set('[data-hero-word]', { opacity: 0, y: 30 });
-      gsap.set('[data-hero-meta]', { opacity: 0, y: 18 });
+      // The artwork stays visible from the first frame — it settles in quickly
+      // instead of fading up from nothing, so the hero never looks empty.
+      gsap.set('[data-hero-copy] > *', { opacity: 0, y: 20 });
+      gsap.set('[data-hero-word]', { opacity: 0, y: 26 });
+      gsap.set('[data-hero-meta]', { opacity: 0, y: 16 });
 
       const tl = gsap.timeline({ defaults: { ease: 'power3.out' } });
-      tl.to('[data-hero-word]', { opacity: 1, y: 0, duration: 0.9, stagger: 0.08 })
-        .to('[data-hero-art]', { opacity: 1, y: 0, scale: 1, duration: 1 }, 0.1)
-        .to('[data-hero-copy] > *', { opacity: 1, y: 0, duration: 0.7, stagger: 0.07 }, 0.35)
-        .to('[data-hero-meta]', { opacity: 1, y: 0, duration: 0.7 }, 0.55);
+      tl.fromTo('[data-hero-art]', { y: 14, scale: 0.985 }, { y: 0, scale: 1, duration: 0.6, clearProps: 'transform' })
+        .to('[data-hero-word]', { opacity: 1, y: 0, duration: 0.7, stagger: 0.07 }, 0.05)
+        .to('[data-hero-copy] > *', { opacity: 1, y: 0, duration: 0.55, stagger: 0.06 }, 0.2)
+        .to('[data-hero-meta]', { opacity: 1, y: 0, duration: 0.55 }, 0.35);
 
-      // Gentle scroll parallax: artwork rises a touch faster than the wordmark.
+      // Gentle scroll parallax once the entrance has settled.
       gsap.to('[data-hero-art]', {
-        yPercent: -7,
+        yPercent: -6,
         ease: 'none',
         scrollTrigger: { trigger: el, start: 'top top', end: 'bottom top', scrub: true },
       });
       gsap.to('[data-hero-word]', {
-        yPercent: 6,
+        yPercent: 5,
         ease: 'none',
         scrollTrigger: { trigger: el, start: 'top top', end: 'bottom top', scrub: true },
       });
@@ -114,14 +115,19 @@ export default function Hero() {
             )}
           </div>
 
-          <img
-            data-hero-art
-            src="/hero-samurai.webp"
-            alt={settings.siteName}
-            width={1000}
-            height={1328}
-            className="hero-art relative z-10 aspect-[3/4] h-[34svh] max-h-[400px] w-auto object-contain md:h-[43svh] md:max-h-[470px]"
-          />
+          <picture>
+            <source media="(max-width: 767px)" srcSet="/hero-samurai-sm.webp" type="image/webp" />
+            <img
+              data-hero-art
+              src="/hero-samurai.webp"
+              alt={settings.siteName}
+              width={800}
+              height={1062}
+              loading="eager"
+              decoding="async"
+              className="hero-art relative z-10 aspect-[3/4] h-[34svh] max-h-[400px] w-auto object-contain md:h-[43svh] md:max-h-[470px]"
+            />
+          </picture>
         </div>
 
         <div data-hero-copy className="relative z-20 mt-6 flex max-w-2xl flex-col items-center text-center">

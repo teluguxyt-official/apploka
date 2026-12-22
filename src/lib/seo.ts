@@ -21,6 +21,7 @@ export const PUBLIC_PAGES: { path: string; name: string; title: string; descript
   { path: '/blog', name: 'Blog', title: 'Blog', description: 'Guides, reviews and updates from the channel.' },
   { path: '/privacy', name: 'Privacy Policy', title: 'Privacy Policy', description: 'How this website handles your data.' },
   { path: '/disclaimer', name: 'Disclaimer', title: 'Disclaimer', description: 'Informational and educational use only.' },
+  { path: '/terms', name: 'Terms & Conditions', title: 'Terms & Conditions', description: 'The rules for using this website, and how third-party links work.' },
 ];
 
 export const blankPage: PageSeo = { title: '', description: '', keywords: '', canonical: '', ogTitle: '', ogDescription: '', ogImage: '', noindex: false };
@@ -159,7 +160,7 @@ export function sitemapEntries(seo: SeoConfig, listings: Listing[], blogs: Blog[
   if (!seo.indexSite) return [];
   const o = siteOrigin(seo);
   const pages = PUBLIC_PAGES.filter((p) => !seo.pages[pageKey(p.path)]?.noindex)
-    .map((p) => ({ loc: `${o}${p.path}`, priority: p.path === '/' ? '1.0' : '0.8', changefreq: p.path === '/privacy' || p.path === '/disclaimer' ? 'yearly' : 'daily' }));
+    .map((p) => ({ loc: `${o}${p.path}`, priority: p.path === '/' ? '1.0' : '0.8', changefreq: ['/privacy', '/disclaimer', '/terms'].includes(p.path) ? 'yearly' : 'daily' }));
   const items = listings.filter((l) => l.published && !l.noindex)
     .map((l) => ({ loc: `${o}/item/${l.id}`, lastmod: l.updatedAt?.slice(0, 10), priority: '0.7', changefreq: 'weekly' }));
   const posts = blogs.filter((b) => b.published && !b.noindex)

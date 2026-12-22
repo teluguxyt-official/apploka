@@ -2,9 +2,8 @@ import { useState } from 'react';
 import { Check, Copy, PaperPlaneTilt, ShareNetwork } from '@/components/icons';
 import { toast } from 'sonner';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
-import { track } from '../lib/firebase';
 
-type Props = { url: string; title: string; text: string; image?: string; meta?: string; itemId: string; path: string };
+type Props = { url: string; title: string; text: string; image?: string; meta?: string };
 
 const targets = (url: string, text: string) => [
   { name: 'Telegram', href: `https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(text)}` },
@@ -14,10 +13,9 @@ const targets = (url: string, text: string) => [
 ];
 
 /** Native share sheet on supported devices, with a copy-link / social fallback dialog. */
-export default function ShareButton({ url, title, text, image, meta, itemId, path }: Props) {
+export default function ShareButton({ url, title, text, image, meta }: Props) {
   const [open, setOpen] = useState(false); const [copied, setCopied] = useState(false);
   const share = async () => {
-    track('share', path, itemId);
     const mobile = window.matchMedia('(pointer: coarse)').matches;
     if (navigator.share && mobile) {
       try { await navigator.share({ title, text, url }); return; } catch (e) { if ((e as Error).name === 'AbortError') return; }
