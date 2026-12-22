@@ -1,7 +1,7 @@
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { useEffect } from 'react';
 import { Toaster } from '@/components/ui/sonner';
-import Header, { applyInitialTheme } from './components/Header';
+import Header from './components/Header';
 import BottomNav from './components/BottomNav';
 import Hero from './components/Hero';
 import CategoryCards from './components/CategoryCards';
@@ -11,7 +11,7 @@ import LatestPosts from './components/LatestPosts';
 import { Features, Overview } from './components/HomeInfo';
 import { DisclaimerCallout, FAQ } from './components/FaqDisclaimer';
 import DisclaimerModal from './components/DisclaimerModal';
-import Footer from './components/Footer';
+import Footer, { BackToTop } from './components/Footer';
 import TelegramFab from './components/TelegramFab';
 import AdTags from './components/AdTags';
 import BrowsePage from './pages/BrowsePage';
@@ -27,6 +27,9 @@ import AdminApp from './admin/AdminApp';
 import SideRail from './components/SideRail';
 import { PUBLIC_PAGES } from './lib/seo';
 import { useSeo } from './lib/useSeo';
+import { applyInitialTheme } from './lib/theme';
+import { cn } from '@/lib/utils';
+import { refreshScroll, scrollToElement, scrollToTop, SmoothScroll } from './lib/smooth-scroll';
 
 applyInitialTheme();
 
@@ -55,44 +58,62 @@ function StaticSeo({ pathname }: { pathname: string }) {
 function Shell() {
   const { pathname, hash } = useLocation();
   const { settings, loading } = useSite();
+
   useEffect(() => {
-    if (hash) setTimeout(() => document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'smooth' }), 50);
-    else window.scrollTo(0, 0);
+    if (hash) {
+      const t = setTimeout(() => {
+        const el = document.getElementById(hash.slice(1));
+        if (el) scrollToElement(el);
+      }, 80);
+      return () => clearTimeout(t);
+    }
+    scrollToTop(false);
+    refreshScroll();
   }, [pathname, hash]);
+
+    // Re-measure once the listing data and images have settled the layout.
+    useEffect(() => { refreshScroll(); }, [loading]);
+
   useEffect(() => { if (!pathname.startsWith('/item/') && !pathname.startsWith('/blog/')) track('view', pathname); }, [pathname]);
   const withRail = /^\/(products|apps|games|blog|item)(\/|$)/.test(pathname);
   if (!loading && settings.maintenanceEnabled) return <Maintenance settings={settings} />;
 
   return (
-    <div className="page-frame md:p-5">
-      <div className="stage flex min-h-screen flex-col pb-[calc(4rem+env(safe-area-inset-bottom))] md:min-h-[calc(100vh-2.5rem)] md:pb-0">
-        <StaticSeo pathname={pathname} />
-        <Header />
-        <main key={pathname} className={withRail ? 'page-fade mx-auto flex w-full max-w-6xl flex-1 gap-0 lg:px-6' : 'page-fade flex-1'}>
-          {withRail && <SideRail />}
-          <div className="min-w-0 flex-1">
-            <Routes>
-              <Route path="/" element={<Home />} />
-              <Route path="/products" element={<BrowsePage category="Products" title="Products" subtitle="Software, services and gear featured on the channel." />} />
-              <Route path="/apps" element={<BrowsePage category="Apps" title="Apps" subtitle="Useful apps, hand-picked by the channel." />} />
-              <Route path="/games" element={<BrowsePage category="Games" title="Games" subtitle="Mobile, PC and web games worth your time." />} />
-              <Route path="/item/:id" element={<ItemDetail />} />
-              <Route path="/blog" element={<Blog />} />
-              <Route path="/blog/:slug" element={<BlogPost />} />
-              <Route path="/privacy" element={<Privacy />} />
-              <Route path="/disclaimer" element={<Disclaimer />} />
-              <Route path="*" element={<Home />} />
-            </Routes>
-          </div>
-        </main>
-        <AdTags />
-        <Footer />
-        <TelegramFab />
-        <BottomNav />
-        <DisclaimerModal />
-        <Toaster position="top-center" />
-      </div>
-    </div>
+    <>
+      <Header />
+      <SmoothScroll>
+        <div className="stage flex min-h-screen flex-col pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:min-h-[calc(100vh-2.5rem)] md:pb-0">
+          <StaticSeo pathname={pathname} />
+          <main key={pathname} className={cn(
+            withRail ? 'page-fade mx-auto flex w-full max-w-6xl flex-1 gap-0 lg:px-6' : 'page-fade flex flex-1 flex-col',
+            pathname !== '/' && 'pt-16 md:pt-[76px]',
+          )}>
+            {withRail && <SideRail />}
+            <div className="min-w-0 flex-1">
+              <Routes>
+                <Route path="/" element={<Home />} />
+                <Route path="/products" element={<BrowsePage category="Products" title="Products" subtitle="Software, services and gear featured on the channel." />} />
+                <Route path="/apps" element={<BrowsePage category="Apps" title="Apps" subtitle="Useful apps, hand-picked by the channel." />} />
+                <Route path="/games" element={<BrowsePage category="Games" title="Games" subtitle="Mobile, PC and web games worth your time." />} />
+                <Route path="/item/:id" element={<ItemDetail />} />
+                <Route path="/blog" element={<Blog />} />
+                <Route path="/blog/:slug" element={<BlogPost />} />
+                <Route path="/privacy" element={<Privacy />} />
+                <Route path="/disclaimer" element={<Disclaimer />} />
+                <Route path="*" element={<Home />} />
+              </Routes>
+            </div>
+          </main>
+          <AdTags />
+          <Footer />
+        </div>
+      </SmoothScroll>
+      <TelegramFab />
+      <BackToTop />
+      <BottomNav />
+      <DisclaimerModal />
+      <Toaster position="top-center" />
+    </>
   );
 }
 

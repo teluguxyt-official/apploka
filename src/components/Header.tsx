@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Moon, Search, Sun } from 'lucide-react';
+import { MagnifyingGlass, Moon, Sun } from '@/components/icons';
 import SearchPanel from './SearchPanel';
 import { useSite } from '../data/listings';
+import { useTheme } from '@/lib/theme';
 import { cn } from '@/lib/utils';
 
 export const navLinks = [
@@ -11,32 +12,6 @@ export const navLinks = [
   { to: '/products', label: 'Products' },
   { to: '/blog', label: 'Blog' },
 ];
-
-const THEME_KEY = 'txy-theme';
-
-export function applyInitialTheme() {
-  const saved = localStorage.getItem(THEME_KEY);
-  const dark = saved ? saved === 'dark' : true;
-  document.documentElement.classList.toggle('dark', dark);
-  document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
-}
-
-export function useTheme() {
-  const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'));
-  useEffect(() => {
-    const sync = () => setDark(document.documentElement.classList.contains('dark'));
-    window.addEventListener('txy-theme', sync);
-    return () => window.removeEventListener('txy-theme', sync);
-  }, []);
-  const toggle = () => {
-    const next = !document.documentElement.classList.contains('dark');
-    document.documentElement.classList.toggle('dark', next);
-    document.documentElement.style.colorScheme = next ? 'dark' : 'light';
-    localStorage.setItem(THEME_KEY, next ? 'dark' : 'light');
-    window.dispatchEvent(new Event('txy-theme'));
-  };
-  return { dark, toggle };
-}
 
 export const openSearch = () => window.dispatchEvent(new Event('txy-open-search'));
 
@@ -55,10 +30,41 @@ export function Logo({ className, compact }: { className?: string; compact?: boo
 const iconButton =
   'flex h-10 w-10 items-center justify-center rounded-full text-foreground/65 transition-colors hover:bg-foreground/[0.06] hover:text-foreground';
 
+/** Sun / moon cross-fade; the theme itself sweeps out from the button. */
+export function ThemeToggle({ className }: { className?: string }) {
+  const { dark, toggle } = useTheme();
+  return (
+    <button
+      aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}
+      onClick={(e) => {
+        const r = e.currentTarget.getBoundingClientRect();
+        toggle({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
+      }}
+      className={cn(iconButton, className)}
+    >
+      <span className="relative block h-[19px] w-[19px]">
+        <Sun
+          weight="fill"
+          className={cn(
+            'absolute inset-0 h-[19px] w-[19px] transition-all duration-500 ease-[cubic-bezier(0.22,0.9,0.24,1)]',
+            dark ? 'rotate-0 scale-100 opacity-100' : '-rotate-90 scale-50 opacity-0',
+          )}
+        />
+        <Moon
+          weight="fill"
+          className={cn(
+            'absolute inset-0 h-[19px] w-[19px] transition-all duration-500 ease-[cubic-bezier(0.22,0.9,0.24,1)]',
+            dark ? 'rotate-90 scale-50 opacity-0' : 'rotate-0 scale-100 opacity-100',
+          )}
+        />
+      </span>
+    </button>
+  );
+}
+
 export default function Header() {
   const { settings } = useSite();
   const { pathname } = useLocation();
-  const { dark, toggle } = useTheme();
   const [searchOpen, setSearchOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -84,10 +90,11 @@ export default function Header() {
 
   return (
     <>
+      {/* Fixed chrome: it sits outside the smoothed content so it never scrolls away. */}
       <header
         className={cn(
-          'sticky top-0 z-50 pt-[env(safe-area-inset-top)] transition-colors duration-300',
-          solid ? 'border-b border-foreground/[0.08] bg-background/90 backdrop-blur-xl' : 'border-b border-transparent bg-transparent',
+          'fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)] transition-colors duration-300 md:left-5 md:right-5 md:top-5',
+          solid ? 'border-b border-foreground/[0.08] bg-background/85 backdrop-blur-xl md:rounded-t-[26px]' : 'border-b border-transparent bg-transparent',
         )}
       >
         <div className="relative mx-auto flex h-16 max-w-6xl items-center gap-3 px-4 md:h-[76px] md:gap-4 md:px-8">
@@ -108,11 +115,9 @@ export default function Header() {
           </nav>
           <div className="ml-auto flex items-center gap-1 md:gap-1.5">
             <button onClick={() => setSearchOpen(true)} aria-label="Search" className={iconButton}>
-              <Search className="h-[18px] w-[18px]" />
+              <MagnifyingGlass weight="bold" className="h-[18px] w-[18px]" />
             </button>
-            <button onClick={toggle} aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'} className={iconButton}>
-              {dark ? <Sun className="h-[18px] w-[18px]" /> : <Moon className="h-[18px] w-[18px]" />}
-            </button>
+            <ThemeToggle />
             {contact && <a href={contact} target="_blank" rel="noreferrer" className="btn-red btn-sm ml-1.5 hidden sm:inline-flex">Contact us</a>}
           </div>
         </div>

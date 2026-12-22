@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client';
 import './index.css';
 import App from "./App";
 import { ErrorBoundary } from 'react-error-boundary';
-import { HammerIcon } from 'lucide-react';
+import { Hammer } from '@/components/icons';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 const queryClient = new QueryClient();
@@ -41,7 +41,7 @@ function RuntimeErrorFallback(props: { error: Error }) {
               className="flex items-center gap-2 rounded border border-red-100 bg-red-50 px-2.5 py-1.5 text-sm font-medium text-red-500 transition hover:bg-red-100"
               onClick={() => window._ziteOnFixError?.(props.error)}
             >
-              <HammerIcon className="h-4 w-4" />
+              <Hammer className="h-4 w-4" />
               Fix it for me
             </button>
           ) : null}

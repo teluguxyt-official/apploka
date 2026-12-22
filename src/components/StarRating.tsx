@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { doc, serverTimestamp, setDoc } from 'firebase/firestore';
-import { Star } from 'lucide-react';
+import { Star } from '@/components/icons';
 import { toast } from 'sonner';
 import { db, visitorId } from '../lib/firebase';
 import { cn } from '@/lib/utils';

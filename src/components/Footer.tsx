@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowUp, Camera, MessageCircle, Send, Youtube } from 'lucide-react';
+import { ArrowUp, Camera, ChatCircle, PaperPlaneTilt, YoutubeLogo } from '@/components/icons';
 import { useSite } from '../data/listings';
 import { openDisclaimer } from './DisclaimerModal';
+import { scrollToTop } from '@/lib/smooth-scroll';
 
-function BackToTop() {
+export function BackToTop() {
   const [show, setShow] = useState(false);
   useEffect(() => {
     const on = () => setShow(window.scrollY > 600);
@@ -14,10 +15,10 @@ function BackToTop() {
   return (
     <button
       aria-label="Back to top"
-      onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-      className={`cut fixed bottom-[calc(9rem+env(safe-area-inset-bottom))] right-4 z-40 flex h-10 w-10 items-center justify-center bg-background text-foreground/70 shadow-[inset_0_0_0_1px_hsl(var(--foreground)/0.14)] transition-all hover:text-foreground md:bottom-[5.5rem] md:right-6 ${show ? 'opacity-100' : 'pointer-events-none translate-y-3 opacity-0'}`}
+      onClick={() => scrollToTop(true)}
+      className={`fixed bottom-[calc(5.5rem+env(safe-area-inset-bottom))] right-4 z-40 flex h-11 w-11 items-center justify-center rounded-full border border-foreground/10 bg-background/90 text-foreground/70 shadow-lg backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:text-foreground md:bottom-8 md:right-8 ${show ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-3 opacity-0'}`}
     >
-      <ArrowUp className="h-4 w-4" />
+      <ArrowUp weight="bold" className="h-[18px] w-[18px]" />
     </button>
   );
 }
@@ -35,10 +36,10 @@ const Col = ({ title, rows }: { title: string; rows: [string, string][] }) => (
 export default function Footer() {
   const { settings } = useSite();
   const socials = [
-    { Icon: Youtube, href: settings.youtube, label: 'YouTube' },
-    { Icon: Send, href: settings.telegram, label: 'Telegram' },
+    { Icon: YoutubeLogo, href: settings.youtube, label: 'YouTube' },
+    { Icon: PaperPlaneTilt, href: settings.telegram, label: 'Telegram' },
     { Icon: Camera, href: settings.instagram, label: 'Instagram' },
-    { Icon: MessageCircle, href: settings.whatsapp, label: 'WhatsApp' },
+    { Icon: ChatCircle, href: settings.whatsapp, label: 'WhatsApp' },
   ].filter((s) => s.href);
 
   return (
@@ -77,7 +78,26 @@ export default function Footer() {
           <p className="max-w-xl leading-relaxed md:text-right">Content is for informational and educational purposes only and is not financial or investment advice. Do your own research. Third-party downloads are used at your own risk.</p>
         </div>
       </div>
-      <BackToTop />
+
+      {/* Oversized brand mark fading out at the very bottom of the page. */}
+      <div aria-hidden className="relative select-none overflow-hidden pt-10">
+        <div className="pointer-events-none mx-auto w-[min(118%,1040px)] translate-y-[14%]">
+          <img
+            src="/app-loka-logo.png"
+            alt=""
+            width={760}
+            height={125}
+            className="w-full opacity-[0.07] [mask-image:linear-gradient(to_bottom,black_18%,transparent_78%)] dark:hidden"
+          />
+          <img
+            src="/app-loka-logo-ondark.png"
+            alt=""
+            width={760}
+            height={125}
+            className="hidden w-full opacity-[0.1] [mask-image:linear-gradient(to_bottom,black_18%,transparent_78%)] dark:block"
+          />
+        </div>
+      </div>
     </footer>
   );
 }

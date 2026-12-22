@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { AlertTriangle } from 'lucide-react';
+import { Warning } from '@/components/icons';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import Reveal from './Reveal';
 import { useSite } from '../data/listings';
@@ -44,7 +44,7 @@ export function DisclaimerCallout() {
     <section className="mx-auto max-w-6xl px-5 pb-20 md:px-8">
       <Reveal>
         <div className="flex flex-col gap-4 rounded-md border border-foreground/[0.08] border-l-2 border-l-primary bg-card p-6 sm:flex-row sm:items-center md:p-7">
-          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-primary/10"><AlertTriangle className="h-[18px] w-[18px] text-primary" /></div>
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-primary/10"><Warning className="h-[18px] w-[18px] text-primary" /></div>
           <div className="flex-1">
             <p className="font-medium">Informational content only</p>
             <p className="mt-1 text-sm leading-relaxed text-muted-foreground">Prediction and investment-related tools are not financial advice and don't guarantee any result. Some content is for users aged 18+. Third-party downloads are used at your own risk.</p>

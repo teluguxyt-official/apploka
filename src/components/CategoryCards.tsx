@@ -1,11 +1,11 @@
 import { Link } from 'react-router-dom';
-import { ArrowUpRight, Gamepad2, Newspaper, ShoppingBag, Smartphone } from 'lucide-react';
+import { ArrowUpRight, GameController, Newspaper, ShoppingBag, DeviceMobile } from '@/components/icons';
 import Reveal from './Reveal';
 import { useListings } from '../data/listings';
 
 const cards = [
-  { Icon: Smartphone, title: 'Apps', desc: 'Android, iOS and PC apps for work, study and everyday use', to: '/apps', key: 'Apps' },
-  { Icon: Gamepad2, title: 'Games', desc: 'Trending mobile, PC and web games you can download or play', to: '/games', key: 'Games' },
+  { Icon: DeviceMobile, title: 'Apps', desc: 'Android, iOS and PC apps for work, study and everyday use', to: '/apps', key: 'Apps' },
+  { Icon: GameController, title: 'Games', desc: 'Trending mobile, PC and web games you can download or play', to: '/games', key: 'Games' },
   { Icon: ShoppingBag, title: 'Products', desc: 'Software, services and gear reviewed on the channel', to: '/products', key: 'Products' },
   { Icon: Newspaper, title: 'Blog', desc: 'Guides, tips and explainers on software and tech', to: '/blog', key: 'Blog' },
 ];

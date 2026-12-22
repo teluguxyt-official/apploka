@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, Newspaper } from 'lucide-react';
+import { ArrowRight, Newspaper } from '@/components/icons';
 import { useSite, BlogCard } from '../data/listings';
 import { cn } from '@/lib/utils';
 import SmartImage from '../components/SmartImage';

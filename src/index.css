@@ -125,7 +125,12 @@
 
 @layer base {
   * { @apply border-border; }
-  html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    touch-action: manipulation;
+  }
   body {
     @apply font-sans antialiased text-foreground;
     background: hsl(var(--frame-to));
@@ -187,35 +192,40 @@
   }
   .hairline { height: 1px; background: linear-gradient(90deg, transparent, hsl(var(--foreground) / 0.14), transparent); }
 
-  /* ---- Buttons: chamfered corners ---------------------------------------- */
-  .cut {
-    --cut: 9px;
-    clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
-  }
+  /* ---- Buttons: pill-shaped, crimson fill or hairline outline ------------ */
   .btn {
-    @apply inline-flex items-center justify-center gap-2 px-6 text-[12px] font-semibold uppercase tracking-[0.18em] transition-all duration-200;
-    height: 44px;
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 text-[12px] font-semibold uppercase tracking-[0.16em] transition-all duration-300;
+    height: 46px;
     white-space: nowrap;
   }
-  .btn:focus-visible { outline: none; box-shadow: inset 0 0 0 2px hsl(var(--foreground) / 0.85); }
+  .btn:focus-visible { outline: none; box-shadow: 0 0 0 2px hsl(var(--background)), 0 0 0 4px hsl(var(--ring)); }
   .btn-red {
-    @apply btn cut text-primary-foreground;
-    background: linear-gradient(180deg, hsl(355 84% 54%), hsl(355 84% 42%));
-    box-shadow: 0 12px 30px -12px hsl(var(--primary) / 0.75), inset 0 1px 0 rgb(255 255 255 / 0.22);
+    @apply btn text-primary-foreground;
+    background: linear-gradient(180deg, hsl(355 84% 54%), hsl(355 84% 43%));
+    box-shadow: 0 14px 30px -14px hsl(var(--primary) / 0.8), inset 0 1px 0 rgb(255 255 255 / 0.25);
   }
-  .btn-red:hover { filter: brightness(1.12); transform: translateY(-1px); }
-  .btn-red:active { transform: translateY(0); }
+  .btn-red:hover { filter: brightness(1.08); transform: translateY(-1px); }
+  .btn-red:active { transform: translateY(0) scale(0.99); }
   .btn-line {
-    @apply btn cut text-foreground;
+    @apply btn text-foreground;
     background: hsl(var(--foreground) / 0.04);
-    box-shadow: inset 0 0 0 1px hsl(var(--foreground) / 0.16);
+    box-shadow: inset 0 0 0 1px hsl(var(--foreground) / 0.14);
   }
-  .btn-line:hover { background: hsl(var(--foreground) / 0.09); }
-  .btn-sm { height: 36px; padding-inline: 1rem; font-size: 11px; }
+  .btn-line:hover { background: hsl(var(--foreground) / 0.08); }
+  .btn-sm { height: 38px; padding-inline: 1rem; font-size: 11px; }
+
+  /* ---- Media: images ease in as they decode ------------------------------ */
+  img.smart-img {
+    opacity: 0;
+    filter: blur(10px);
+    scale: 1.02;
+    transition: opacity 0.7s var(--ease-out), filter 0.7s var(--ease-out), scale 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+  }
+  img.smart-img[data-loaded='true'] { opacity: 1; filter: none; scale: 1; }
 
   /* ---- Surfaces ---------------------------------------------------------- */
   .card {
-    @apply rounded-md border bg-card;
+    @apply rounded-2xl border bg-card;
     border-color: hsl(var(--foreground) / 0.09);
   }
   .lift {
@@ -254,8 +264,10 @@
   .dark .hero-brush { color: hsl(0 0% 100% / 0.92); }
   .hero-art {
     filter: drop-shadow(0 24px 50px hsl(var(--foreground) / 0.14));
+    -webkit-mask-image: linear-gradient(to bottom, #000 74%, rgb(0 0 0 / 0.55) 90%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 74%, rgb(0 0 0 / 0.55) 90%, transparent 100%);
   }
-  .dark .hero-art { mix-blend-mode: screen; filter: none; }
+  .dark .hero-art { filter: none; }
   .grid-lines {
     background-image:
       linear-gradient(hsl(var(--foreground) / 0.04) 1px, transparent 1px),
@@ -275,3 +287,22 @@
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* ---- View Transitions: the theme sweeps out of the toggle button ---------- */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 2; }
+
+/* ---- Media carousel ------------------------------------------------------- */
+.no-scrollbar { scrollbar-width: none; -ms-overflow-style: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.snap-row { scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
+.snap-cell { scroll-snap-align: center; }
+
+/* ---- ScrollSmoother wrapper ---------------------------------------------- */
+#smooth-wrapper { overflow: hidden; }
+#smooth-content { will-change: transform; }

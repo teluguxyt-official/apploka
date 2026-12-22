@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Check, Copy, Send, Share2 } from 'lucide-react';
+import { Check, Copy, PaperPlaneTilt, ShareNetwork } from '@/components/icons';
 import { toast } from 'sonner';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { track } from '../lib/firebase';
@@ -30,7 +30,7 @@ export default function ShareButton({ url, title, text, image, meta, itemId, pat
   };
   return (
     <>
-      <button onClick={share} className="btn-line btn-sm"><Share2 className="h-3.5 w-3.5" />Share</button>
+      <button onClick={share} className="btn-line btn-sm"><ShareNetwork className="h-3.5 w-3.5" />Share</button>
       <Dialog open={open} onOpenChange={setOpen}>
         <DialogContent className="max-w-md rounded-lg border border-foreground/10 bg-card">
           <DialogHeader><DialogTitle className="tracking-tight">Share</DialogTitle><DialogDescription>Send this page to friends.</DialogDescription></DialogHeader>
@@ -43,7 +43,7 @@ export default function ShareButton({ url, title, text, image, meta, itemId, pat
             <button onClick={copy} aria-label="Copy link" className="btn-line btn-sm shrink-0 !px-3">{copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}</button></div>
           <div className="grid grid-cols-2 gap-2">
             {targets(url, text).map((t) => (
-              <a key={t.name} href={t.href} target="_blank" rel="noopener noreferrer" className="btn-line btn-sm"><Send className="h-3.5 w-3.5" />{t.name}</a>
+              <a key={t.name} href={t.href} target="_blank" rel="noopener noreferrer" className="btn-line btn-sm"><PaperPlaneTilt className="h-3.5 w-3.5" />{t.name}</a>
             ))}
           </div>
         </DialogContent>

@@ -3,7 +3,7 @@ import { useSeo } from '../lib/useSeo';
 import ShareButton from '../components/ShareButton';
 import { blogAuto, sanitizeHtml, siteOrigin } from '../lib/seo';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft } from '@/components/icons';
 import { Markdown } from '@/components/markdown';
 import SmartImage from '@/components/SmartImage';
 import { fmtDate } from './Blog';

@@ -1,29 +1,43 @@
-import { useEffect, useRef, useState, ReactNode } from 'react';
+import { useLayoutEffect, useRef, type ReactNode } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { cn } from '@/lib/utils';
+import { prefersReducedMotion } from '@/lib/smooth-scroll';
 
-export function useInView<T extends Element>(threshold = 0.2) {
-  const ref = useRef<T>(null);
-  const [inView, setInView] = useState(false);
-  useEffect(() => {
+gsap.registerPlugin(ScrollTrigger);
+
+/**
+ * Scroll-in reveal driven by ScrollTrigger so it stays in sync with the
+ * smoothed scroll position. `delay` is in milliseconds (kept from the old API).
+ */
+export default function Reveal({ children, className, delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
+  const ref = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const obs = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) { setInView(true); obs.disconnect(); }
-    }, { threshold });
-    obs.observe(el);
-    return () => obs.disconnect();
-  }, [threshold]);
-  return { ref, inView };
-}
+    if (prefersReducedMotion()) return;
 
-export default function Reveal({ children, className, delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
-  const { ref, inView } = useInView<HTMLDivElement>(0.15);
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        el,
+        { opacity: 0, y: 26 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.85,
+          delay: delay / 1000,
+          ease: 'power3.out',
+          scrollTrigger: { trigger: el, start: 'top 92%', once: true },
+        },
+      );
+    }, el);
+
+    return () => ctx.revert();
+  }, [delay]);
+
   return (
-    <div
-      ref={ref}
-      style={{ transitionDelay: `${delay}ms` }}
-      className={cn('transition-all duration-700 ease-out', inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6', className)}
-    >
+    <div ref={ref} className={cn('will-change-transform', className)}>
       {children}
     </div>
   );

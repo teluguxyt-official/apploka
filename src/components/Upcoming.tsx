@@ -1,4 +1,4 @@
-import { CalendarClock } from 'lucide-react';
+import { CalendarBlank } from '@/components/icons';
 import { useListings } from '../data/listings';
 import ItemCard from './ItemCard';
 import Reveal from './Reveal';
@@ -17,7 +17,7 @@ export default function Upcoming() {
       </Reveal>
       {!loading && upcoming.length === 0 ? (
         <div className="mt-10 flex items-center gap-4 rounded-md border border-dashed border-foreground/10 px-6 py-8">
-          <CalendarClock className="h-5 w-5 shrink-0 text-foreground/35" />
+          <CalendarBlank className="h-5 w-5 shrink-0 text-foreground/35" />
           <div>
             <p className="text-sm font-medium">Nothing scheduled right now</p>
             <p className="mt-1 text-sm text-muted-foreground">New releases will show up here as soon as they're announced. Follow the channel to hear first.</p>

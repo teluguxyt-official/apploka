@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ShieldAlert } from 'lucide-react';
+import { ShieldWarning } from '@/components/icons';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { useSite } from '../data/listings';
 
@@ -35,7 +35,7 @@ export default function DisclaimerModal() {
     <Dialog open={open} onOpenChange={(o) => { if (!o) exit(); }}>
       <DialogContent className="max-w-[calc(100vw-2rem)] rounded-lg border border-foreground/10 bg-card p-6 shadow-2xl sm:max-w-md [&>button]:hidden" onPointerDownOutside={(e) => e.preventDefault()}>
         <DialogHeader className="items-start space-y-2 text-left">
-          <div className="mb-1 flex h-11 w-11 items-center justify-center rounded-md border border-primary/30 bg-primary/10"><ShieldAlert className="h-5 w-5 text-primary" /></div>
+          <div className="mb-1 flex h-11 w-11 items-center justify-center rounded-md border border-primary/30 bg-primary/10"><ShieldWarning className="h-5 w-5 text-primary" /></div>
           <DialogTitle className="text-xl tracking-tight">Before you continue</DialogTitle>
           <DialogDescription>{settings.disclaimerText || `Please read and accept this notice to use ${settings.siteName}.`}</DialogDescription>
         </DialogHeader>

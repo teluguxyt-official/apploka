@@ -1,4 +1,4 @@
-import { BadgeCheck, Download, Eye, Globe, Moon, Search, ShieldCheck, Smartphone } from 'lucide-react';
+import { SealCheck, DownloadSimple, Eye, GlobeHemisphereWest, Moon, MagnifyingGlass, ShieldCheck, DeviceMobile } from '@/components/icons';
 import Reveal from './Reveal';
 
 const steps = [
@@ -8,14 +8,14 @@ const steps = [
 ];
 
 const features = [
-  { Icon: BadgeCheck, title: 'Curated listings', desc: 'Every item is added and reviewed by the channel team.' },
-  { Icon: Download, title: 'Direct downloads', desc: 'Clear download buttons that link to the official source.' },
+  { Icon: SealCheck, title: 'Curated listings', desc: 'Every item is added and reviewed by the channel team.' },
+  { Icon: DownloadSimple, title: 'Direct downloads', desc: 'Clear download buttons that link to the official source.' },
   { Icon: Eye, title: 'Previews & web play', desc: 'Try games and web apps in your browser before installing.' },
-  { Icon: Search, title: 'Fast search', desc: 'Find anything instantly, filtered by category.' },
-  { Icon: Smartphone, title: 'Built for phones', desc: 'Designed mobile-first, and it works just as well on desktop.' },
+  { Icon: MagnifyingGlass, title: 'Fast search', desc: 'Find anything instantly, filtered by category.' },
+  { Icon: DeviceMobile, title: 'Built for phones', desc: 'Designed mobile-first, and it works just as well on desktop.' },
   { Icon: Moon, title: 'Dark by design', desc: 'One focused, low-glare theme that is easy on the eyes.' },
   { Icon: ShieldCheck, title: 'Honest disclaimers', desc: 'Prediction content is clearly marked as informational only.' },
-  { Icon: Globe, title: 'Free to use', desc: 'No account or sign-up needed to browse and download.' },
+  { Icon: GlobeHemisphereWest, title: 'Free to use', desc: 'No account or sign-up needed to browse and download.' },
 ];
 
 export function Overview() {

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowLeft, FileText, Gamepad2, Loader2, Newspaper, Search, ShoppingBag, Smartphone, X } from 'lucide-react';
+import { ArrowLeft, FileText, GameController, CircleNotch, Newspaper, MagnifyingGlass, ShoppingBag, DeviceMobile, X } from '@/components/icons';
 import { useSite } from '../data/listings';
 import { badgeClass } from './ItemCard';
 import SmartImage from './SmartImage';
@@ -44,7 +44,7 @@ export default function SearchPanel({ open, onClose }: { open: boolean; onClose:
   }, [open]);
 
   const go = (to: string) => { nav(to); setQ(''); onClose(); };
-  const quick = [['Apps', '/apps', Smartphone], ['Games', '/games', Gamepad2], ['Products', '/products', ShoppingBag], ['Blog', '/blog', Newspaper]] as const;
+  const quick = [['Apps', '/apps', DeviceMobile], ['Games', '/games', GameController], ['Products', '/products', ShoppingBag], ['Blog', '/blog', Newspaper]] as const;
 
   return (
     <>
@@ -58,7 +58,7 @@ export default function SearchPanel({ open, onClose }: { open: boolean; onClose:
             <ArrowLeft className="h-5 w-5" />
           </button>
           <div className="flex h-11 flex-1 items-center gap-2.5 rounded-md bg-foreground/[0.04] px-3.5 md:bg-transparent md:px-1">
-            <Search className="h-[18px] w-[18px] shrink-0 text-foreground/40" />
+            <MagnifyingGlass className="h-[18px] w-[18px] shrink-0 text-foreground/40" />
             <input ref={input} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search apps, games, products, blog"
               type="search" inputMode="search" enterKeyHint="search" autoComplete="off" autoCorrect="off" spellCheck={false}
               className="h-full w-full min-w-0 bg-transparent text-base outline-none placeholder:text-foreground/35 [&::-webkit-search-cancel-button]:hidden" />
@@ -68,7 +68,7 @@ export default function SearchPanel({ open, onClose }: { open: boolean; onClose:
         </form>
         <div className="flex-1 overflow-y-auto overscroll-contain pb-[env(safe-area-inset-bottom)]">
           {loading ? (
-            <p className="flex items-center justify-center gap-2 p-10 text-sm text-muted-foreground"><Loader2 className="h-4 w-4 animate-spin" />Loading…</p>
+            <p className="flex items-center justify-center gap-2 p-10 text-sm text-muted-foreground"><CircleNotch className="h-4 w-4 animate-spin" />Loading…</p>
           ) : !q.trim() ? (
             <div className="p-4">
               <p className="px-1 pb-3 text-[10px] font-semibold uppercase tracking-[0.24em] text-foreground/35">Browse</p>
@@ -96,7 +96,7 @@ export default function SearchPanel({ open, onClose }: { open: boolean; onClose:
             </div>
           ) : (
             <div className="flex flex-col items-center p-10 text-center">
-              <div className="flex h-11 w-11 items-center justify-center rounded-md bg-foreground/[0.05]"><Search className="h-5 w-5 text-foreground/40" /></div>
+              <div className="flex h-11 w-11 items-center justify-center rounded-md bg-foreground/[0.05]"><MagnifyingGlass className="h-5 w-5 text-foreground/40" /></div>
               <p className="mt-3 text-sm font-medium">No results for "{q}"</p><p className="mt-1 text-xs text-muted-foreground">Try a different word or check the spelling.</p>
             </div>
           )}

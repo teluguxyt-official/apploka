@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight } from '@/components/icons';
 import { useSite } from '../data/listings';
 import { PostCard } from '../pages/Blog';
 import Reveal from './Reveal';
