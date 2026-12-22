@@ -1,8 +1,16 @@
 {
   "files": [],
   "references": [
-    { "path": "./tsconfig.app.json" },
-    { "path": "./tsconfig.node.json" },
-    { "path": "./tsconfig.worker.json" }
-  ]
+    {
+      "path": "./tsconfig.app.json"
+    }
+  ],
+  "compilerOptions": {
+    "paths": {
+      "@/*": ["./src/*"],
+      "zitejs/upload": ["./src/lib/zite-upload-shim.ts"]
+    },
+    "module": "ESNext",
+    "moduleResolution": "bundler"
+  }
 }

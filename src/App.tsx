@@ -1,0 +1,108 @@
+import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
+import { useEffect } from 'react';
+import { Toaster } from '@/components/ui/sonner';
+import Header, { applyInitialTheme } from './components/Header';
+import BottomNav from './components/BottomNav';
+import Hero from './components/Hero';
+import CategoryCards from './components/CategoryCards';
+import FeaturedCards from './components/FeaturedCards';
+import StatsSection from './components/StatsSection';
+import Upcoming from './components/Upcoming';
+import LatestPosts from './components/LatestPosts';
+import { Features, Overview } from './components/HomeInfo';
+import { DisclaimerCallout, FAQ } from './components/FaqDisclaimer';
+import DisclaimerModal from './components/DisclaimerModal';
+import Footer from './components/Footer';
+import TelegramFab from './components/TelegramFab';
+import AdTags from './components/AdTags';
+import BrowsePage from './pages/BrowsePage';
+import ItemDetail from './pages/ItemDetail';
+import Blog from './pages/Blog';
+import BlogPost from './pages/BlogPost';
+import Privacy from './pages/Privacy';
+import Disclaimer from './pages/Disclaimer';
+import Maintenance from './pages/Maintenance';
+import { ListingsProvider, useSite } from './data/listings';
+import { track } from './lib/firebase';
+import AdminApp from './admin/AdminApp';
+import SideRail from './components/SideRail';
+import { PUBLIC_PAGES } from './lib/seo';
+import { useSeo } from './lib/useSeo';
+
+applyInitialTheme();
+
+const Home = () => (
+  <>
+    <Hero />
+    <CategoryCards />
+    <StatsSection />
+    <FeaturedCards />
+    <Overview />
+    <Upcoming />
+    <LatestPosts />
+    <Features />
+    <FAQ />
+    <DisclaimerCallout />
+  </>
+);
+
+function StaticSeo({ pathname }: { pathname: string }) {
+  const page = PUBLIC_PAGES.find((p) => p.path === pathname);
+  const known = !!page || pathname === '/';
+  useSeo(known ? pathname : '/', pathname.startsWith('/item/') || pathname.startsWith('/blog/') ? null
+    : { title: page?.title ?? '', description: page?.description, noindex: !known });
+  return null;
+}
+
+function Shell() {
+  const { pathname, hash } = useLocation();
+  const { settings, loading } = useSite();
+  useEffect(() => {
+    if (hash) setTimeout(() => document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'smooth' }), 50);
+    else window.scrollTo(0, 0);
+  }, [pathname, hash]);
+  useEffect(() => { if (!pathname.startsWith('/item/') && !pathname.startsWith('/blog/')) track('view', pathname); }, [pathname]);
+  const withRail = /^\/(products|apps|games|blog|item)(\/|$)/.test(pathname);
+  if (!loading && settings.maintenanceEnabled) return <Maintenance settings={settings} />;
+
+  return (
+    <div className="flex min-h-screen flex-col pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0">
+      <StaticSeo pathname={pathname} />
+      <Header />
+      <main key={pathname} className={withRail ? 'page-fade mx-auto flex w-full max-w-7xl flex-1 gap-2 lg:px-6' : 'page-fade flex-1'}>
+        {withRail && <SideRail />}
+        <div className="min-w-0 flex-1">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/products" element={<BrowsePage category="Products" title="Products" subtitle="Software, services and gear featured on the channel." />} />
+          <Route path="/apps" element={<BrowsePage category="Apps" title="Apps" subtitle="Useful apps, hand-picked by the channel." />} />
+          <Route path="/games" element={<BrowsePage category="Games" title="Games" subtitle="Mobile, PC and web games worth your time." />} />
+          <Route path="/item/:id" element={<ItemDetail />} />
+          <Route path="/blog" element={<Blog />} />
+          <Route path="/blog/:slug" element={<BlogPost />} />
+          <Route path="/privacy" element={<Privacy />} />
+          <Route path="/disclaimer" element={<Disclaimer />} />
+          <Route path="*" element={<Home />} />
+        </Routes>
+        </div>
+      </main>
+      <AdTags />
+      <Footer />
+      <TelegramFab />
+      <BottomNav />
+      <DisclaimerModal />
+      <Toaster position="top-center" />
+    </div>
+  );
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <Routes>
+        <Route path="/weback30/*" element={<AdminApp />} />
+        <Route path="*" element={<ListingsProvider><Shell /></ListingsProvider>} />
+      </Routes>
+    </BrowserRouter>
+  );
+}

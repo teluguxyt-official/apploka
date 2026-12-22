@@ -1,68 +1,35 @@
 import path from 'node:path';
-import { defineConfig } from '@webdiy/starter-vite-preset';
-import { reactRouter } from '@react-router/dev/vite';
-import tailwindcss from '@tailwindcss/vite';
+import { defineStaticConfig } from '@webdiy/starter-vite-preset/static';
+import react from '@vitejs/plugin-react';
 
 /*
- * Server-rendered template: React Router framework mode + Hono on Cloudflare
- * Workers.
- *
- * `defineConfig` from @webdiy/starter-vite-preset registers
- * `@cloudflare/vite-plugin` and enforces the WebDIY preview invariants (any
- * Host accepted, a fixed port, and the hot-update settings the preview needs).
- * Do NOT swap this import for vite's own `defineConfig` — the preview will
- * break. `viteEnvironment: { name: 'ssr' }` runs the Worker as the Vite
- * environment React Router renders pages in.
+ * App Loka — a single-page Vite app backed by Firebase (Firestore + Auth).
+ * No Worker code: it deploys as static assets, so it uses the static layer of
+ * the WebDIY preset, which applies the preview-proxy invariants (any Host,
+ * fixed port, hot updates over the page origin).
  */
-export default defineConfig(
-  {
-    plugins: [tailwindcss(), reactRouter()],
-    resolve: {
-      alias: {
-        '@': path.resolve(import.meta.dirname, './src'),
-      },
-    },
-    /*
-     * The template's browser dependencies, pre-bundled when the sandbox image
-     * is built, so a project's first page load finds them ready instead of
-     * re-bundling every dependency and reloading the page.
-     */
-    optimizeDeps: {
-      include: [
-        'react-router',
-        'react-router/dom',
-        '@tanstack/react-query',
-        'react-hook-form',
-        '@hookform/resolvers/zod',
-        'zod',
-        'motion/react',
-        'lucide-react',
-        'clsx',
-        'tailwind-merge',
-        'class-variance-authority',
-        'hono/client',
-        '@neondatabase/neon-js/auth',
-        '@neondatabase/neon-js/auth/react',
-        '@neondatabase/neon-js/auth/react/adapters',
-        '@neondatabase/postgrest-js',
-        '@radix-ui/react-accordion',
-        '@radix-ui/react-alert-dialog',
-        '@radix-ui/react-avatar',
-        '@radix-ui/react-checkbox',
-        '@radix-ui/react-dialog',
-        '@radix-ui/react-dropdown-menu',
-        '@radix-ui/react-label',
-        '@radix-ui/react-popover',
-        '@radix-ui/react-scroll-area',
-        '@radix-ui/react-select',
-        '@radix-ui/react-separator',
-        '@radix-ui/react-slot',
-        '@radix-ui/react-switch',
-        '@radix-ui/react-tabs',
-        '@radix-ui/react-toast',
-        '@radix-ui/react-tooltip',
-      ],
+export default defineStaticConfig({
+  plugins: [react()],
+  resolve: {
+    alias: {
+      '@': path.resolve(import.meta.dirname, './src'),
+      // The downloaded app used Zite's hosted uploader in its admin area. On
+      // WebDIY there is no Zite runtime, so the hook throws and the admin UI
+      // falls back to pasting an image URL (its existing catch path).
+      'zitejs/upload': path.resolve(import.meta.dirname, './src/lib/zite-upload-shim.ts'),
     },
   },
-  { cloudflare: { viteEnvironment: { name: 'ssr' }, inspectorPort: false } },
-);
+  optimizeDeps: {
+    include: [
+      'react',
+      'react-dom',
+      'react-router-dom',
+      '@tanstack/react-query',
+      'lucide-react',
+      'sonner',
+      'firebase/app',
+      'firebase/firestore',
+      'firebase/auth',
+    ],
+  },
+});

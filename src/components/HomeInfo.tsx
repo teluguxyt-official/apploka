@@ -1,0 +1,65 @@
+import { BadgeCheck, Download, Eye, Globe, Moon, Search, ShieldCheck, Smartphone } from 'lucide-react';
+import Reveal from './Reveal';
+
+const steps = [
+  { n: '01', title: 'Browse or search', desc: 'Pick a category or search by name to find what you saw in a video.' },
+  { n: '02', title: 'Check the details', desc: 'See the platform, version, rating and notes before you decide.' },
+  { n: '03', title: 'Download, play or preview', desc: 'Use the buttons shown for each item. They only appear when a real link exists.' },
+];
+
+const features = [
+  { Icon: BadgeCheck, title: 'Curated listings', desc: 'Every item is added and reviewed by the channel team.' },
+  { Icon: Download, title: 'Direct downloads', desc: 'Clear download buttons that link to the official source.' },
+  { Icon: Eye, title: 'Previews & web play', desc: 'Try games and web apps in your browser before installing.' },
+  { Icon: Search, title: 'Fast search', desc: 'Find anything instantly, filtered by category.' },
+  { Icon: Smartphone, title: 'Built for phones', desc: 'Designed mobile-first, and it works just as well on desktop.' },
+  { Icon: Moon, title: 'Light & dark', desc: 'Follows your system theme, or switch it yourself.' },
+  { Icon: ShieldCheck, title: 'Honest disclaimers', desc: 'Prediction content is clearly marked as informational only.' },
+  { Icon: Globe, title: 'Free to use', desc: 'No account or sign-up needed to browse and download.' },
+];
+
+export function Overview() {
+  return (
+    <section id="how-it-works" className="section scroll-mt-20">
+      <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
+        <Reveal>
+          <p className="eyebrow">How it works</p>
+          <h2 className="section-title">From video to your device in three steps.</h2>
+          <p className="mt-4 text-muted-foreground leading-relaxed">
+            App Loka is the companion site to our YouTube channel. Everything we review or recommend is listed here with the right links, so you never have to hunt through comments or sketchy mirror sites.
+          </p>
+        </Reveal>
+        <div className="flex flex-col gap-3">
+          {steps.map((s, i) => (
+            <Reveal key={s.n} delay={i * 80}>
+              <div className="flex gap-5 rounded-3xl border bg-card p-6 shadow-sm">
+                <span className="font-mono text-sm text-primary">{s.n}</span>
+                <div><p className="font-semibold">{s.title}</p><p className="mt-1 text-sm text-muted-foreground">{s.desc}</p></div>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function Features() {
+  return (
+    <section className="section">
+      <Reveal className="text-center">
+        <p className="eyebrow">Why App Loka</p>
+        <h2 className="section-title">Simple, safe and fast.</h2>
+      </Reveal>
+      <div className="mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-3xl border bg-border sm:grid-cols-2 lg:grid-cols-4">
+        {features.map(({ Icon, title, desc }) => (
+          <div key={title} className="flex flex-col gap-3 bg-card p-6">
+            <Icon className="h-5 w-5 text-primary" />
+            <p className="font-medium">{title}</p>
+            <p className="text-sm text-muted-foreground">{desc}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}

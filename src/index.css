@@ -1,84 +1,153 @@
-@import 'tailwindcss';
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap');
 
-/*
- * Placeholder design tokens. Replace these on the first turn with the
- * chosen Design Register's palette / typography / radius / shadow /
- * motion vocabulary. Components in `components/ui/` reference these
- * via `bg-primary`, `text-foreground`, etc. — never hardcoded colors.
- */
-@theme {
-  /* Color palette — OKLCH base. */
-  --color-background: oklch(0.985 0.005 240);
-  --color-foreground: oklch(0.15 0.01 240);
-  --color-primary: oklch(0.55 0.2 250);
-  --color-primary-foreground: oklch(0.99 0 0);
-  --color-muted: oklch(0.95 0.005 240);
-  --color-muted-foreground: oklch(0.5 0.01 240);
-  --color-accent: oklch(0.55 0.2 250);
-  --color-accent-foreground: oklch(0.99 0 0);
-  --color-border: oklch(0.92 0.005 240);
-  --color-input: oklch(0.92 0.005 240);
-  --color-ring: oklch(0.55 0.2 250);
-  --color-card: oklch(1 0 0);
-  --color-card-foreground: oklch(0.15 0.01 240);
-  --color-destructive: oklch(0.55 0.22 25);
-  --color-destructive-foreground: oklch(0.99 0 0);
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-  /* Type scale */
-  --text-xs: 0.75rem;
-  --text-sm: 0.875rem;
-  --text-base: 1rem;
-  --text-lg: 1.125rem;
-  --text-xl: 1.25rem;
-  --text-2xl: 1.5rem;
-  --text-3xl: 1.875rem;
-  --text-4xl: 2.25rem;
+@layer base {
+  :root {
+    /* Auto-restored theme variables */
+    --shadow-x: 0px;
+    --shadow-y: 1px;
+    --shadow-blur: 4px;
+    --shadow-spread: 0px;
+    --shadow-opacity: 0.2;
+    --shadow-color: #000000;
+    --shadow-2xs: var(--shadow-x) var(--shadow-y) color-mix(in srgb, var(--shadow-color) calc(var(--shadow-opacity) * 100%), transparent);
+    --shadow-xs: var(--shadow-x) var(--shadow-y) var(--shadow-blur) var(--shadow-spread) color-mix(in srgb, var(--shadow-color) calc(var(--shadow-opacity) * 100%), transparent);
+    --shadow-2xl: calc(var(--shadow-x) * 8) calc(var(--shadow-y) * 8) calc(max(0px, var(--shadow-blur) * 9 - 8px)) calc(var(--shadow-spread) - 12px) color-mix(in srgb, var(--shadow-color) calc(var(--shadow-opacity) * 250%), transparent);
 
-  /* Radius scale */
-  --radius-sm: 0.25rem;
-  --radius-md: 0.5rem;
-  --radius-lg: 0.75rem;
-  --radius-xl: 1rem;
-  --radius-full: 9999px;
+    --background: 240 20% 98%;
+    --foreground: 240 10% 8%;
+    --muted: 240 8% 94%;
+    --muted-foreground: 240 4% 42%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 8%;
+    --border: 240 6% 89%;
+    --input: 240 6% 86%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 8%;
+    --primary: 0 82% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 240 8% 94%;
+    --secondary-foreground: 240 10% 8%;
+    --accent: 38 95% 50%;
+    --accent-foreground: 240 10% 8%;
+    --gold: 42 95% 48%;
+    --destructive: 0 72% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --ring: 0 82% 50%;
+    --radius: 1rem;
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 240 10% 20%;
+    --sidebar-primary: 0 82% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 8% 95%;
+    --sidebar-accent-foreground: 240 10% 8%;
+    --sidebar-border: 240 6% 90%;
+    --sidebar-ring: 0 82% 50%;
+    --chart-1: 0 82% 50%;
+    --chart-2: 42 95% 48%;
+    --chart-3: 25 95% 55%;
+    --chart-4: 270 70% 58%;
+    --chart-5: 210 90% 52%;
+    --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+    --font-mono: 'Geist Mono', ui-monospace, monospace;
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.04), 0 1px 3px rgb(0 0 0 / 0.04);
+    --shadow: 0 2px 8px rgb(0 0 0 / 0.06);
+    --shadow-md: 0 8px 24px rgb(0 0 0 / 0.08);
+    --shadow-lg: 0 16px 40px rgb(0 0 0 / 0.1);
+    --shadow-xl: 0 24px 60px rgb(0 0 0 / 0.14);
+  }
 
-  /* Shadow scale — layered, not Tailwind defaults */
-  --shadow-sm: 0 1px 2px oklch(0.15 0.01 240 / 0.05);
-  --shadow-md:
-    0 4px 6px -1px oklch(0.15 0.01 240 / 0.08), 0 2px 4px -2px oklch(0.15 0.01 240 / 0.04);
-  --shadow-lg:
-    0 10px 15px -3px oklch(0.15 0.01 240 / 0.1), 0 4px 6px -4px oklch(0.15 0.01 240 / 0.05);
-  --shadow-glow: 0 0 32px oklch(0.55 0.2 250 / 0.25);
-
-  /* Easing tokens */
-  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
-  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --ease-in-out-quint: cubic-bezier(0.83, 0, 0.17, 1);
+  .dark {
+    --background: 240 6% 4%;
+    --foreground: 0 0% 98%;
+    --muted: 240 4% 13%;
+    --muted-foreground: 240 5% 64%;
+    --popover: 240 5% 9%;
+    --popover-foreground: 0 0% 98%;
+    --border: 240 4% 17%;
+    --input: 240 4% 20%;
+    --card: 240 5% 8%;
+    --card-foreground: 0 0% 98%;
+    --primary: 0 85% 56%;
+    --secondary: 240 4% 13%;
+    --secondary-foreground: 0 0% 98%;
+    --gold: 48 100% 55%;
+    --sidebar-background: 240 5% 7%;
+    --sidebar-foreground: 0 0% 90%;
+    --sidebar-accent: 240 4% 13%;
+    --sidebar-accent-foreground: 0 0% 98%;
+    --sidebar-border: 240 4% 16%;
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+    --shadow: 0 2px 8px rgb(0 0 0 / 0.4);
+    --shadow-md: 0 8px 24px rgb(0 0 0 / 0.5);
+    --shadow-lg: 0 16px 40px rgb(0 0 0 / 0.5);
+  }
 }
 
-/* Dark theme — opt in via `data-theme="dark"` on <html> when the project wants a toggle. */
-[data-theme='dark'] {
-  --color-background: oklch(0.15 0.01 240);
-  --color-foreground: oklch(0.95 0.005 240);
-  --color-primary: oklch(0.65 0.22 250);
-  --color-primary-foreground: oklch(0.15 0.01 240);
-  --color-muted: oklch(0.2 0.01 240);
-  --color-muted-foreground: oklch(0.65 0.01 240);
-  --color-accent: oklch(0.65 0.22 250);
-  --color-accent-foreground: oklch(0.15 0.01 240);
-  --color-border: oklch(0.25 0.01 240);
-  --color-input: oklch(0.25 0.01 240);
-  --color-ring: oklch(0.65 0.22 250);
-  --color-card: oklch(0.18 0.01 240);
-  --color-card-foreground: oklch(0.95 0.005 240);
-  --color-destructive: oklch(0.65 0.24 25);
-  --color-destructive-foreground: oklch(0.99 0 0);
+@layer base {
+  * { @apply border-border; }
+  html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+  body { @apply font-sans antialiased bg-background text-foreground; font-feature-settings: 'ss01', 'cv11'; }
+  h1, h2, h3 { letter-spacing: -0.02em; }
 }
 
-body {
-  background-color: var(--color-background);
-  color: var(--color-foreground);
-  font-feature-settings:
-    'rlig' 1,
-    'calt' 1;
-  -webkit-font-smoothing: antialiased;
+@layer components {
+  .glass {
+    background: hsl(var(--card) / 0.7);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border: 1px solid hsl(var(--border));
+  }
+  .liquid-glass {
+    position: relative;
+    background: linear-gradient(135deg, hsl(var(--card) / 0.55), hsl(var(--card) / 0.3));
+    backdrop-filter: saturate(200%) blur(24px);
+    -webkit-backdrop-filter: saturate(200%) blur(24px);
+    border: 1px solid hsl(0 0% 100% / 0.35);
+    box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.45), inset 0 -1px 0 hsl(0 0% 100% / 0.08), 0 10px 30px -8px rgb(0 0 0 / 0.18);
+  }
+  .liquid-glass.glass-bar {
+    background: linear-gradient(135deg, hsl(var(--card) / 0.86), hsl(var(--card) / 0.74));
+    backdrop-filter: saturate(180%) blur(28px);
+    -webkit-backdrop-filter: saturate(180%) blur(28px);
+    border-color: hsl(var(--foreground) / 0.08);
+    box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.5), 0 1px 2px rgb(0 0 0 / 0.06), 0 12px 32px -10px rgb(0 0 0 / 0.22);
+  }
+  .dark .liquid-glass.glass-bar {
+    background: linear-gradient(135deg, hsl(var(--card) / 0.88), hsl(var(--card) / 0.78));
+    border-color: hsl(0 0% 100% / 0.1);
+    box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.08), 0 14px 36px -10px rgb(0 0 0 / 0.7);
+  }
+  .dark .liquid-glass {
+    background: linear-gradient(135deg, hsl(var(--card) / 0.6), hsl(var(--card) / 0.35));
+    border-color: hsl(0 0% 100% / 0.1);
+    box-shadow: inset 0 1px 0 hsl(0 0% 100% / 0.1), 0 12px 32px -8px rgb(0 0 0 / 0.6);
+  }
+  .text-gradient {
+    background: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--gold)));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .btn-red { background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); }
+  .btn-gold { background: hsl(var(--foreground)); color: hsl(var(--background)); }
+  .btn-red, .btn-gold { transition: transform .2s ease, opacity .2s ease; }
+  .btn-red:hover, .btn-gold:hover { opacity: .9; }
+  .btn-red:active, .btn-gold:active { transform: scale(0.97); }
+  .lift { transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s ease; }
+  @media (hover: hover) { .lift:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); } }
+  .page-fade { animation: fadeUp .45s cubic-bezier(.2,.8,.2,1) both; }
+  .section { @apply mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-24; }
+  .eyebrow { @apply text-sm font-medium text-primary; }
+  .section-title { @apply mt-2 text-3xl font-semibold tracking-tight md:text-4xl; }
+}
+
+@keyframes fadeUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes blob { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(30px,-20px) scale(1.08); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
