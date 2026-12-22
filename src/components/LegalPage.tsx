@@ -9,20 +9,23 @@ export default function LegalPage({ title, intro, updated, sections, other }:
   return (
     <div className="mx-auto max-w-3xl px-5 py-12 md:px-8 md:py-16">
       <p className="eyebrow">Legal</p>
-      <h1 className="mt-2 text-4xl font-semibold tracking-tight md:text-5xl">{title}</h1>
-      <p className="mt-4 leading-relaxed text-muted-foreground">{intro}</p>
-      <p className="mt-2 text-xs text-muted-foreground">Last updated: {updated}</p>
-      <div className="mt-10 flex flex-col gap-3">
+      <h1 className="mt-3 text-4xl font-semibold tracking-tight md:text-5xl">{title}</h1>
+      <p className="mt-5 leading-relaxed text-white/60">{intro}</p>
+      <p className="mt-2 text-xs text-white/40">Last updated: {updated}</p>
+      <div className="mt-10 flex flex-col">
         {sections.map((s, i) => (
-          <Reveal key={s.title} delay={i * 25}>
-            <section className="rounded-3xl border bg-card p-6 shadow-sm">
-              <h2 className="font-semibold">{i + 1}. {s.title}</h2>
-              {s.body.map((p) => <p key={p} className="mt-2 text-sm leading-relaxed text-muted-foreground">{p}</p>)}
+          <Reveal key={s.title} delay={i * 20}>
+            <section className="border-t border-white/[0.08] py-7">
+              <div className="flex items-baseline gap-4">
+                <span className="font-mono text-xs text-primary">{String(i + 1).padStart(2, '0')}</span>
+                <h2 className="text-lg font-semibold tracking-tight">{s.title}</h2>
+              </div>
+              {s.body.map((p) => <p key={p} className="mt-3 pl-8 text-sm leading-relaxed text-white/60">{p}</p>)}
             </section>
           </Reveal>
         ))}
       </div>
-      <p className="mt-8 text-sm text-muted-foreground">See also our <Link to={other.to} className="font-medium text-primary">{other.label}</Link>.</p>
+      <p className="mt-8 border-t border-white/[0.08] pt-6 text-sm text-white/50">See also our <Link to={other.to} className="font-medium text-primary hover:underline">{other.label}</Link>.</p>
     </div>
   );
 }

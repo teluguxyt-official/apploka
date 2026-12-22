@@ -1,37 +1,43 @@
 import { Link } from 'react-router-dom';
-import { Gamepad2, Newspaper, ShoppingBag, Smartphone } from 'lucide-react';
+import { ArrowUpRight, Gamepad2, Newspaper, ShoppingBag, Smartphone } from 'lucide-react';
 import Reveal from './Reveal';
 import { useListings } from '../data/listings';
 
 const cards = [
-  { Icon: Smartphone, title: 'Apps', desc: 'Android, iOS and PC apps for work, study and everyday use', to: '/apps', tint: 'bg-primary/10 text-primary', key: 'Apps' },
-  { Icon: Gamepad2, title: 'Games', desc: 'Trending mobile, PC and web games you can download or play', to: '/games', tint: 'bg-amber-500/15 text-amber-600 dark:text-amber-400', key: 'Games' },
-  { Icon: ShoppingBag, title: 'Products', desc: 'Software, services and gear reviewed on the channel', to: '/products', tint: 'bg-blue-500/15 text-blue-600 dark:text-blue-400', key: 'Products' },
-  { Icon: Newspaper, title: 'Blog', desc: 'Guides, tips and explainers on software and tech', to: '/blog', tint: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400', key: 'Blog' },
+  { Icon: Smartphone, title: 'Apps', desc: 'Android, iOS and PC apps for work, study and everyday use', to: '/apps', key: 'Apps' },
+  { Icon: Gamepad2, title: 'Games', desc: 'Trending mobile, PC and web games you can download or play', to: '/games', key: 'Games' },
+  { Icon: ShoppingBag, title: 'Products', desc: 'Software, services and gear reviewed on the channel', to: '/products', key: 'Products' },
+  { Icon: Newspaper, title: 'Blog', desc: 'Guides, tips and explainers on software and tech', to: '/blog', key: 'Blog' },
 ];
 
 export default function CategoryCards() {
   const { listings, blogs } = useListings();
   return (
     <section id="categories" className="section scroll-mt-20">
-      <Reveal>
-        <p className="eyebrow">What you'll find</p>
-        <h2 className="section-title">Apps, games, products and guides, in one place.</h2>
+      <Reveal className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+          <p className="eyebrow">What you'll find</p>
+          <h2 className="section-title">Apps, games, products<br className="hidden sm:block" /> and guides, in one place.</h2>
+        </div>
       </Reveal>
-      <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {cards.map(({ Icon, title, desc, to, tint, key }, i) => {
+      <div className="mt-12 grid gap-px overflow-hidden rounded-md border border-white/[0.08] bg-white/[0.08] sm:grid-cols-2 lg:grid-cols-4">
+        {cards.map(({ Icon, title, desc, to, key }, i) => {
           const count = key === 'Blog' ? blogs.length : listings.filter((l) => l.category === key && l.status !== 'upcoming').length;
           return (
-            <Reveal key={title} delay={i * 80}>
-              <Link to={to} className="lift group flex h-full flex-col gap-5 rounded-3xl border bg-card p-6 shadow-sm">
-                <div className={`flex h-12 w-12 items-center justify-center rounded-2xl ${tint} transition-transform duration-300 group-hover:scale-110`}>
-                  <Icon className="h-6 w-6" />
+            <Reveal key={title} delay={i * 70}>
+              <Link to={to} className="group flex h-full flex-col bg-background p-6 transition-colors hover:bg-card">
+                <div className="flex items-start justify-between">
+                  <span className="font-mono text-xs text-white/30">{String(i + 1).padStart(2, '0')}</span>
+                  <Icon className="h-5 w-5 text-white/35 transition-colors group-hover:text-primary" />
                 </div>
-                <div className="flex-1">
-                  <p className="font-semibold">{title}</p>
-                  <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{desc}</p>
+                <div className="mt-14 flex-1">
+                  <p className="text-xl font-semibold tracking-tight group-hover:text-primary">{title}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{desc}</p>
                 </div>
-                <p className="text-xs font-medium text-muted-foreground">{count} available →</p>
+                <div className="mt-6 flex items-center justify-between border-t border-white/[0.07] pt-4 text-[11px] uppercase tracking-[0.18em] text-white/45">
+                  <span>{count > 0 ? `${count} available` : 'Coming soon'}</span>
+                  <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary" />
+                </div>
               </Link>
             </Reveal>
           );

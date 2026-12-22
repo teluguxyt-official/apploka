@@ -1,9 +1,7 @@
 import { useState } from 'react';
 import { Check, Copy, Send, Share2 } from 'lucide-react';
 import { toast } from 'sonner';
-import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
-import { Input } from '@/components/ui/input';
 import { track } from '../lib/firebase';
 
 type Props = { url: string; title: string; text: string; image?: string; meta?: string; itemId: string; path: string };
@@ -32,19 +30,21 @@ export default function ShareButton({ url, title, text, image, meta, itemId, pat
   };
   return (
     <>
-      <Button variant="outline" onClick={share} className="h-11 rounded-full"><Share2 className="mr-2 h-4 w-4" />Share</Button>
+      <button onClick={share} className="btn-line btn-sm"><Share2 className="h-3.5 w-3.5" />Share</button>
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="max-w-md">
-          <DialogHeader><DialogTitle>Share</DialogTitle><DialogDescription>Send this page to friends.</DialogDescription></DialogHeader>
-          <div className="flex gap-3 overflow-hidden rounded-2xl border bg-muted/40 p-3">
-            {image && <img src={image} alt="" className="h-16 w-16 shrink-0 rounded-xl object-cover" />}
-            <div className="min-w-0"><p className="truncate font-medium">{title}</p>{meta && <p className="truncate text-xs text-muted-foreground">{meta}</p>}
-              <p className="line-clamp-2 text-xs text-muted-foreground">{text}</p></div>
+        <DialogContent className="max-w-md rounded-lg border border-white/10 bg-card">
+          <DialogHeader><DialogTitle className="tracking-tight">Share</DialogTitle><DialogDescription>Send this page to friends.</DialogDescription></DialogHeader>
+          <div className="flex gap-3 overflow-hidden rounded-md border border-white/[0.08] bg-background p-3">
+            {image && <img src={image} alt="" className="h-16 w-16 shrink-0 rounded-sm object-cover" />}
+            <div className="min-w-0"><p className="truncate font-medium">{title}</p>{meta && <p className="truncate text-xs text-white/45">{meta}</p>}
+              <p className="line-clamp-2 text-xs text-white/45">{text}</p></div>
           </div>
-          <div className="flex gap-2"><Input readOnly value={url} onFocus={(e) => e.target.select()} className="text-xs" />
-            <Button onClick={copy} aria-label="Copy link">{copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}</Button></div>
+          <div className="flex gap-2"><input readOnly value={url} onFocus={(e) => e.target.select()} className="input min-w-0 flex-1 text-xs" />
+            <button onClick={copy} aria-label="Copy link" className="btn-line btn-sm shrink-0 !px-3">{copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}</button></div>
           <div className="grid grid-cols-2 gap-2">
-            {targets(url, text).map((t) => <Button key={t.name} asChild variant="outline"><a href={t.href} target="_blank" rel="noopener noreferrer"><Send className="mr-2 h-4 w-4" />{t.name}</a></Button>)}
+            {targets(url, text).map((t) => (
+              <a key={t.name} href={t.href} target="_blank" rel="noopener noreferrer" className="btn-line btn-sm"><Send className="h-3.5 w-3.5" />{t.name}</a>
+            ))}
           </div>
         </DialogContent>
       </Dialog>

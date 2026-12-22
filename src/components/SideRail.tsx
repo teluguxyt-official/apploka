@@ -4,7 +4,10 @@ import { useSite } from '../data/listings';
 import { cn } from '@/lib/utils';
 
 const link = ({ isActive }: { isActive: boolean }) =>
-  cn('flex h-9 items-center gap-2.5 rounded-xl px-3 text-sm transition-colors', isActive ? 'bg-primary/10 font-medium text-primary' : 'text-muted-foreground hover:bg-muted hover:text-foreground');
+  cn('flex h-9 items-center gap-2.5 border-l-2 px-3 text-sm transition-colors',
+    isActive ? 'border-primary font-medium text-white' : 'border-transparent text-white/50 hover:border-white/20 hover:text-white');
+
+const heading = 'px-3 pb-2 pt-6 text-[10px] font-semibold uppercase tracking-[0.24em] text-white/35 first:pt-0';
 
 /** Minimal sticky desktop sidebar — fits the viewport, never scrolls on its own. */
 export default function SideRail() {
@@ -15,21 +18,21 @@ export default function SideRail() {
     { to: '/products', label: 'Products', Icon: ShoppingBag, n: count('Products') }, { to: '/blog', label: 'Blog', Icon: Newspaper, n: blogs.length },
   ];
   return (
-    <aside className="sticky top-20 hidden w-56 shrink-0 self-start pb-6 pt-10 lg:block">
-      <p className="px-3 pb-2 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground/70">Browse</p>
-      <nav className="flex flex-col gap-0.5">
+    <aside className="sticky top-24 hidden w-52 shrink-0 self-start pb-6 pt-12 lg:block">
+      <p className={heading}>Browse</p>
+      <nav className="flex flex-col">
         {main.map(({ to, label, Icon, n }) => (
-          <NavLink key={to} to={to} className={link}><Icon className="h-4 w-4" /><span className="flex-1">{label}</span><span className="text-xs tabular-nums opacity-60">{n}</span></NavLink>
+          <NavLink key={to} to={to} className={link}><Icon className="h-4 w-4" /><span className="flex-1">{label}</span><span className="font-mono text-[11px] opacity-50">{n}</span></NavLink>
         ))}
       </nav>
-      <p className="px-3 pb-2 pt-6 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground/70">Legal</p>
-      <nav className="flex flex-col gap-0.5">
+      <p className={heading}>Legal</p>
+      <nav className="flex flex-col">
         <NavLink to="/privacy" className={link}><Lock className="h-4 w-4" />Privacy Policy</NavLink>
         <NavLink to="/disclaimer" className={link}><ShieldAlert className="h-4 w-4" />Disclaimer</NavLink>
       </nav>
-      <div className="mt-6 rounded-2xl border bg-card p-3.5">
-        <p className="flex items-center gap-1.5 text-xs font-semibold"><ShieldCheck className="h-3.5 w-3.5 text-emerald-500" />Reviewed & safe links</p>
-        <p className="mt-1 text-xs leading-relaxed text-muted-foreground">Links open the original source. We don't host files. <Link to="/disclaimer" className="text-primary">Learn more</Link></p>
+      <div className="mt-8 border-t border-white/[0.08] px-3 pt-4">
+        <p className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/70"><ShieldCheck className="h-3.5 w-3.5 text-primary" />Reviewed links</p>
+        <p className="mt-2 text-xs leading-relaxed text-white/45">Links open the original source. We don't host files. <Link to="/disclaimer" className="text-primary hover:underline">Learn more</Link></p>
       </div>
     </aside>
   );

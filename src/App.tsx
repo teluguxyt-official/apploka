@@ -6,7 +6,6 @@ import BottomNav from './components/BottomNav';
 import Hero from './components/Hero';
 import CategoryCards from './components/CategoryCards';
 import FeaturedCards from './components/FeaturedCards';
-import StatsSection from './components/StatsSection';
 import Upcoming from './components/Upcoming';
 import LatestPosts from './components/LatestPosts';
 import { Features, Overview } from './components/HomeInfo';
@@ -35,7 +34,6 @@ const Home = () => (
   <>
     <Hero />
     <CategoryCards />
-    <StatsSection />
     <FeaturedCards />
     <Overview />
     <Upcoming />
@@ -66,32 +64,34 @@ function Shell() {
   if (!loading && settings.maintenanceEnabled) return <Maintenance settings={settings} />;
 
   return (
-    <div className="flex min-h-screen flex-col pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-0">
-      <StaticSeo pathname={pathname} />
-      <Header />
-      <main key={pathname} className={withRail ? 'page-fade mx-auto flex w-full max-w-7xl flex-1 gap-2 lg:px-6' : 'page-fade flex-1'}>
-        {withRail && <SideRail />}
-        <div className="min-w-0 flex-1">
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/products" element={<BrowsePage category="Products" title="Products" subtitle="Software, services and gear featured on the channel." />} />
-          <Route path="/apps" element={<BrowsePage category="Apps" title="Apps" subtitle="Useful apps, hand-picked by the channel." />} />
-          <Route path="/games" element={<BrowsePage category="Games" title="Games" subtitle="Mobile, PC and web games worth your time." />} />
-          <Route path="/item/:id" element={<ItemDetail />} />
-          <Route path="/blog" element={<Blog />} />
-          <Route path="/blog/:slug" element={<BlogPost />} />
-          <Route path="/privacy" element={<Privacy />} />
-          <Route path="/disclaimer" element={<Disclaimer />} />
-          <Route path="*" element={<Home />} />
-        </Routes>
-        </div>
-      </main>
-      <AdTags />
-      <Footer />
-      <TelegramFab />
-      <BottomNav />
-      <DisclaimerModal />
-      <Toaster position="top-center" />
+    <div className="page-frame md:p-5">
+      <div className="stage flex min-h-screen flex-col pb-[calc(4rem+env(safe-area-inset-bottom))] md:min-h-[calc(100vh-2.5rem)] md:pb-0">
+        <StaticSeo pathname={pathname} />
+        <Header />
+        <main key={pathname} className={withRail ? 'page-fade mx-auto flex w-full max-w-6xl flex-1 gap-0 lg:px-6' : 'page-fade flex-1'}>
+          {withRail && <SideRail />}
+          <div className="min-w-0 flex-1">
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/products" element={<BrowsePage category="Products" title="Products" subtitle="Software, services and gear featured on the channel." />} />
+              <Route path="/apps" element={<BrowsePage category="Apps" title="Apps" subtitle="Useful apps, hand-picked by the channel." />} />
+              <Route path="/games" element={<BrowsePage category="Games" title="Games" subtitle="Mobile, PC and web games worth your time." />} />
+              <Route path="/item/:id" element={<ItemDetail />} />
+              <Route path="/blog" element={<Blog />} />
+              <Route path="/blog/:slug" element={<BlogPost />} />
+              <Route path="/privacy" element={<Privacy />} />
+              <Route path="/disclaimer" element={<Disclaimer />} />
+              <Route path="*" element={<Home />} />
+            </Routes>
+          </div>
+        </main>
+        <AdTags />
+        <Footer />
+        <TelegramFab />
+        <BottomNav />
+        <DisclaimerModal />
+        <Toaster position="top-center" />
+      </div>
     </div>
   );
 }

@@ -19,17 +19,17 @@ export function FAQ() {
   const { settings } = useSite();
   const contact = settings.telegram || settings.youtube || (settings.contactEmail && `mailto:${settings.contactEmail}`);
   return (
-    <section id="faq" className="section scroll-mt-20">
-      <div className="grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-16">
+    <section id="faq" className="section scroll-mt-20 border-t border-white/[0.06]">
+      <div className="grid gap-10 lg:grid-cols-[1fr_1.6fr] lg:gap-20">
         <Reveal>
           <p className="eyebrow">FAQ</p>
           <h2 className="section-title">Questions, answered.</h2>
-          {contact && <p className="mt-4 text-muted-foreground">Can't find what you need? <a href={contact} target="_blank" rel="noreferrer" className="text-primary hover:underline">Get in touch</a>.</p>}
+          {contact && <p className="mt-5 text-muted-foreground">Can't find what you need? <a href={contact} target="_blank" rel="noreferrer" className="text-primary hover:underline">Get in touch</a>.</p>}
         </Reveal>
-        <Accordion type="single" collapsible className="rounded-3xl border bg-card px-5 shadow-sm md:px-6">
+        <Accordion type="single" collapsible className="border-t border-white/[0.08]">
           {faqs.map(([q, a], i) => (
-            <AccordionItem key={q} value={`q${i}`} className={i === faqs.length - 1 ? 'border-b-0' : ''}>
-              <AccordionTrigger className="py-5 text-left text-[15px] font-medium hover:no-underline">{q}</AccordionTrigger>
+            <AccordionItem key={q} value={`q${i}`} className="border-b border-white/[0.08]">
+              <AccordionTrigger className="py-5 text-left text-[15px] font-medium hover:text-primary hover:no-underline">{q}</AccordionTrigger>
               <AccordionContent className="pb-5 text-sm leading-relaxed text-muted-foreground">{a}</AccordionContent>
             </AccordionItem>
           ))}
@@ -43,13 +43,13 @@ export function DisclaimerCallout() {
   return (
     <section className="mx-auto max-w-6xl px-5 pb-20 md:px-8">
       <Reveal>
-        <div className="flex flex-col gap-4 rounded-3xl border border-amber-500/30 bg-amber-500/5 p-6 sm:flex-row sm:items-center md:p-8">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-amber-500/15"><AlertTriangle className="h-5 w-5 text-amber-600 dark:text-amber-400" /></div>
+        <div className="flex flex-col gap-4 rounded-md border border-white/[0.08] border-l-2 border-l-primary bg-card p-6 sm:flex-row sm:items-center md:p-7">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-primary/10"><AlertTriangle className="h-[18px] w-[18px] text-primary" /></div>
           <div className="flex-1">
-            <p className="font-semibold">Informational content only</p>
-            <p className="mt-1 text-sm text-muted-foreground">Prediction and investment-related tools are not financial advice and don't guarantee any result. Some content is for users aged 18+. Third-party downloads are used at your own risk.</p>
+            <p className="font-medium">Informational content only</p>
+            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">Prediction and investment-related tools are not financial advice and don't guarantee any result. Some content is for users aged 18+. Third-party downloads are used at your own risk.</p>
           </div>
-          <Link to="/disclaimer" className="inline-flex h-10 shrink-0 items-center justify-center rounded-full border bg-card px-5 text-sm font-medium hover:bg-muted">Read disclaimer</Link>
+          <Link to="/disclaimer" className="btn-line btn-sm shrink-0">Read disclaimer</Link>
         </div>
       </Reveal>
     </section>

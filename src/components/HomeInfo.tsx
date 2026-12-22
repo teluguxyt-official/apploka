@@ -13,28 +13,31 @@ const features = [
   { Icon: Eye, title: 'Previews & web play', desc: 'Try games and web apps in your browser before installing.' },
   { Icon: Search, title: 'Fast search', desc: 'Find anything instantly, filtered by category.' },
   { Icon: Smartphone, title: 'Built for phones', desc: 'Designed mobile-first, and it works just as well on desktop.' },
-  { Icon: Moon, title: 'Light & dark', desc: 'Follows your system theme, or switch it yourself.' },
+  { Icon: Moon, title: 'Dark by design', desc: 'One focused, low-glare theme that is easy on the eyes.' },
   { Icon: ShieldCheck, title: 'Honest disclaimers', desc: 'Prediction content is clearly marked as informational only.' },
   { Icon: Globe, title: 'Free to use', desc: 'No account or sign-up needed to browse and download.' },
 ];
 
 export function Overview() {
   return (
-    <section id="how-it-works" className="section scroll-mt-20">
-      <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
+    <section id="how-it-works" className="section scroll-mt-20 border-t border-white/[0.06]">
+      <div className="grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
         <Reveal>
           <p className="eyebrow">How it works</p>
           <h2 className="section-title">From video to your device in three steps.</h2>
-          <p className="mt-4 text-muted-foreground leading-relaxed">
+          <p className="mt-5 leading-relaxed text-muted-foreground">
             App Loka is the companion site to our YouTube channel. Everything we review or recommend is listed here with the right links, so you never have to hunt through comments or sketchy mirror sites.
           </p>
         </Reveal>
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col">
           {steps.map((s, i) => (
             <Reveal key={s.n} delay={i * 80}>
-              <div className="flex gap-5 rounded-3xl border bg-card p-6 shadow-sm">
-                <span className="font-mono text-sm text-primary">{s.n}</span>
-                <div><p className="font-semibold">{s.title}</p><p className="mt-1 text-sm text-muted-foreground">{s.desc}</p></div>
+              <div className="flex gap-6 border-t border-white/[0.08] py-7 first:border-t-0 first:pt-0 lg:first:border-t lg:first:pt-7">
+                <span className="font-mono text-xs leading-6 text-primary">{s.n}</span>
+                <div>
+                  <p className="text-lg font-semibold tracking-tight">{s.title}</p>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{s.desc}</p>
+                </div>
               </div>
             </Reveal>
           ))}
@@ -46,18 +49,22 @@ export function Overview() {
 
 export function Features() {
   return (
-    <section className="section">
-      <Reveal className="text-center">
+    <section className="section border-t border-white/[0.06]">
+      <Reveal>
         <p className="eyebrow">Why App Loka</p>
         <h2 className="section-title">Simple, safe and fast.</h2>
       </Reveal>
-      <div className="mt-12 grid grid-cols-1 gap-px overflow-hidden rounded-3xl border bg-border sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-10 grid grid-cols-1 gap-x-14 sm:grid-cols-2">
         {features.map(({ Icon, title, desc }) => (
-          <div key={title} className="flex flex-col gap-3 bg-card p-6">
-            <Icon className="h-5 w-5 text-primary" />
-            <p className="font-medium">{title}</p>
-            <p className="text-sm text-muted-foreground">{desc}</p>
-          </div>
+          <Reveal key={title}>
+            <div className="flex gap-4 border-t border-white/[0.08] py-6">
+              <Icon className="mt-0.5 h-[18px] w-[18px] shrink-0 text-primary" />
+              <div>
+                <p className="font-medium">{title}</p>
+                <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{desc}</p>
+              </div>
+            </div>
+          </Reveal>
         ))}
       </div>
     </section>

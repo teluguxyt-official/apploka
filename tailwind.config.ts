@@ -14,7 +14,7 @@ const tailwindConfig: Config = {
         sans: ['var(--font-sans)', ...defaultTheme.fontFamily.sans],
         serif: ['var(--font-serif)', ...defaultTheme.fontFamily.serif],
         mono: ['var(--font-mono)', ...defaultTheme.fontFamily.mono],
-        display: ['Poppins', ...defaultTheme.fontFamily.sans],
+        display: ['Sedgwick Ave Display', ...defaultTheme.fontFamily.sans],
       },
       colors: {
         gold: 'hsl(var(--gold))',

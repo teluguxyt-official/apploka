@@ -9,17 +9,19 @@ export default function Upcoming() {
     .sort((a, b) => (a.releaseDate || '9999').localeCompare(b.releaseDate || '9999')).slice(0, 6);
 
   return (
-    <section id="upcoming" className="section scroll-mt-20">
+    <section id="upcoming" className="section scroll-mt-20 border-t border-white/[0.06]">
       <Reveal>
         <p className="eyebrow">Coming soon</p>
         <h2 className="section-title">Upcoming releases.</h2>
         <p className="mt-3 max-w-xl text-muted-foreground">New apps, games, products and updates we're getting ready to publish.</p>
       </Reveal>
       {!loading && upcoming.length === 0 ? (
-        <div className="mt-10 flex flex-col items-center gap-3 rounded-3xl border border-dashed bg-card/50 px-6 py-14 text-center">
-          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-muted"><CalendarClock className="h-6 w-6 text-muted-foreground" /></div>
-          <p className="font-medium">Nothing scheduled right now</p>
-          <p className="max-w-sm text-sm text-muted-foreground">New releases will show up here as soon as they're announced. Follow the channel to hear first.</p>
+        <div className="mt-10 flex items-center gap-4 rounded-md border border-dashed border-white/10 px-6 py-8">
+          <CalendarClock className="h-5 w-5 shrink-0 text-white/35" />
+          <div>
+            <p className="text-sm font-medium">Nothing scheduled right now</p>
+            <p className="mt-1 text-sm text-muted-foreground">New releases will show up here as soon as they're announced. Follow the channel to hear first.</p>
+          </div>
         </div>
       ) : (
         <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">

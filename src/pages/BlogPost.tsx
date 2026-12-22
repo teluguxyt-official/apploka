@@ -5,6 +5,7 @@ import { blogAuto, sanitizeHtml, siteOrigin } from '../lib/seo';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { Markdown } from '@/components/markdown';
+import SmartImage from '@/components/SmartImage';
 import { fmtDate } from './Blog';
 import { useSite } from '../data/listings';
 import { track } from '../lib/firebase';
@@ -22,33 +23,35 @@ export default function BlogPost() {
 
   if (post === undefined) return (
     <div className="mx-auto max-w-3xl space-y-4 px-5 py-14">
-      <div className="h-8 w-2/3 animate-pulse rounded bg-muted" /><div className="aspect-[16/9] animate-pulse rounded-3xl bg-muted" />
+      <div className="h-8 w-2/3 animate-pulse rounded-sm bg-muted" /><div className="aspect-[16/9] animate-pulse rounded-md bg-muted" />
     </div>
   );
   if (!post) return (
     <div className="mx-auto max-w-md px-5 py-24 text-center">
-      <p className="text-lg font-semibold">Post not found</p>
-      <Link to="/blog" className="mt-6 inline-flex h-11 items-center rounded-full bg-foreground px-6 text-sm font-medium text-background">All posts</Link>
+      <p className="text-xl font-semibold tracking-tight">Post not found</p>
+      <Link to="/blog" className="btn-red mt-8">All posts</Link>
     </div>
   );
 
   const tags = post.tags.split(',').map((t) => t.trim()).filter(Boolean);
   return (
     <article className="mx-auto max-w-3xl px-5 py-8 md:px-8 md:py-12">
-      <Link to="/blog" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"><ArrowLeft className="h-4 w-4" />All posts</Link>
-      <p className="mt-6 text-sm text-muted-foreground">{[post.category, fmtDate(post.publishDate)].filter(Boolean).join(' · ')}</p>
-      <h1 className="mt-2 text-3xl font-semibold leading-tight tracking-tight md:text-5xl">{post.title}</h1>
-      {post.excerpt && <p className="mt-4 text-lg text-muted-foreground">{post.excerpt}</p>}
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-        {post.author ? <p className="text-sm">By <span className="font-medium">{post.author}</span></p> : <span />}
+      <Link to="/blog" className="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.2em] text-white/50 transition-colors hover:text-white">
+        <ArrowLeft className="h-3.5 w-3.5" />All posts
+      </Link>
+      <p className="mt-8 text-[11px] font-semibold uppercase tracking-[0.2em] text-primary">{[post.category, fmtDate(post.publishDate)].filter(Boolean).join(' · ')}</p>
+      <h1 className="mt-3 text-3xl font-semibold leading-[1.08] tracking-tight md:text-5xl">{post.title}</h1>
+      {post.excerpt && <p className="mt-5 text-lg leading-relaxed text-white/60">{post.excerpt}</p>}
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-y border-white/[0.08] py-4">
+        {post.author ? <p className="text-sm text-white/60">By <span className="font-medium text-white">{post.author}</span></p> : <span />}
         <ShareButton itemId={post.id} path={`/blog/${post.slug}`} url={`${siteOrigin(seo)}/blog/${encodeURIComponent(post.slug)}`} image={post.image}
           title={`${post.title} — ${settings.siteName}`} meta={[post.category, 'Blog'].filter(Boolean).join(' · ')} text={post.excerpt || post.seoDescription || post.title} />
       </div>
-      {post.image && <img src={post.image} alt={post.title} className="mt-8 aspect-[16/9] w-full rounded-3xl border object-cover" />}
+      <SmartImage src={post.image} alt={post.title} loading="eager" className="mt-8 aspect-[16/9] w-full rounded-md border border-white/10 object-cover" />
       {post.contentFormat === 'html'
-        ? <div className="prose prose-neutral mt-8 max-w-none dark:prose-invert prose-img:rounded-2xl prose-a:text-primary" dangerouslySetInnerHTML={{ __html: html }} />
-        : <Markdown className="prose-neutral mt-8 dark:prose-invert prose-img:rounded-2xl prose-a:text-primary">{post.content}</Markdown>}
-      {tags.length > 0 && <div className="mt-10 flex flex-wrap gap-2">{tags.map((t) => <span key={t} className="rounded-full bg-muted px-3 py-1 text-xs text-muted-foreground">#{t}</span>)}</div>}
+        ? <div className="prose prose-invert mt-8 max-w-none prose-headings:tracking-tight prose-img:rounded-md prose-a:text-primary prose-blockquote:border-l-primary" dangerouslySetInnerHTML={{ __html: html }} />
+        : <Markdown className="prose-invert mt-8 prose-headings:tracking-tight prose-img:rounded-md prose-a:text-primary prose-blockquote:border-l-primary">{post.content}</Markdown>}
+      {tags.length > 0 && <div className="mt-10 flex flex-wrap gap-2 border-t border-white/[0.08] pt-6">{tags.map((t) => <span key={t} className="border border-white/10 px-2.5 py-1 text-[11px] uppercase tracking-[0.14em] text-white/50">#{t}</span>)}</div>}
     </article>
   );
 }

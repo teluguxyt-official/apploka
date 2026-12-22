@@ -31,22 +31,20 @@ export default function StarRating({ itemId, rating, count }: { itemId: string; 
 
   const shown = hover || mine;
   return (
-    <div className="mt-8 rounded-3xl border bg-card p-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <p className="font-semibold">{mine ? 'Your rating' : 'Rate this'}</p>
-          <p className="text-sm text-muted-foreground">
-            {count > 0 ? `${rating.toFixed(1)} average · ${count} rating${count === 1 ? '' : 's'}` : 'No ratings yet — be the first.'}
-          </p>
-        </div>
-        <div className="flex gap-1" onMouseLeave={() => setHover(0)}>
-          {[1, 2, 3, 4, 5].map((n) => (
-            <button key={n} disabled={!!mine || busy} onClick={() => rate(n)} onMouseEnter={() => !mine && setHover(n)}
-              aria-label={`${n} star${n > 1 ? 's' : ''}`} className="p-1 transition-transform enabled:hover:scale-110 disabled:cursor-default">
-              <Star className={cn('h-7 w-7', n <= shown ? 'fill-amber-400 text-amber-400' : 'text-muted-foreground/40')} />
-            </button>
-          ))}
-        </div>
+    <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.08] pt-6">
+      <div>
+        <p className="font-medium">{mine ? 'Your rating' : 'Rate this'}</p>
+        <p className="mt-1 text-sm text-white/45">
+          {count > 0 ? `${rating.toFixed(1)} average · ${count} rating${count === 1 ? '' : 's'}` : 'No ratings yet — be the first.'}
+        </p>
+      </div>
+      <div className="flex gap-1" onMouseLeave={() => setHover(0)}>
+        {[1, 2, 3, 4, 5].map((n) => (
+          <button key={n} disabled={!!mine || busy} onClick={() => rate(n)} onMouseEnter={() => !mine && setHover(n)}
+            aria-label={`${n} star${n > 1 ? 's' : ''}`} className="p-1 transition-transform enabled:hover:scale-110 disabled:cursor-default">
+            <Star className={cn('h-6 w-6', n <= shown ? 'fill-amber-400 text-amber-400' : 'text-white/20')} />
+          </button>
+        ))}
       </div>
     </div>
   );

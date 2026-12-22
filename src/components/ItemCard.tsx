@@ -5,80 +5,109 @@ import { Listing, labelOf } from '../data/listings';
 import { downloadText } from '../lib/schema';
 import { track } from '../lib/firebase';
 import { cn } from '@/lib/utils';
+import SmartImage, { Monogram } from './SmartImage';
 
+/** Category accent colours — text only, used with the `.chip` style. */
 export const badgeClass: Record<string, string> = {
-  Apps: 'bg-primary/10 text-primary',
-  Games: 'bg-amber-500/15 text-amber-600 dark:text-amber-400',
-  Prediction: 'bg-purple-500/15 text-purple-600 dark:text-purple-400',
-  Utility: 'bg-blue-500/15 text-blue-600 dark:text-blue-400',
-  Products: 'bg-blue-500/15 text-blue-600 dark:text-blue-400',
-  Blog: 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400',
+  Apps: 'text-primary',
+  Games: 'text-amber-400',
+  Prediction: 'text-purple-400',
+  Utility: 'text-sky-400',
+  Products: 'text-sky-400',
+  Blog: 'text-emerald-400',
 };
 
 const open = (url: string) => window.open(url, '_blank', 'noopener,noreferrer');
 
 export function Action({ href, icon: Icon, label, primary, onClick }: { href: string; icon: typeof Download; label: string; primary?: boolean; onClick?: () => void }) {
   return (
-    <button onClick={() => { onClick?.(); open(href); }}
-      className={cn('flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-full px-3 text-sm font-medium transition-all active:scale-[0.97]',
-        primary ? 'bg-primary text-primary-foreground hover:opacity-90' : 'bg-muted text-foreground hover:bg-muted/70')}>
-      <Icon className="h-4 w-4" />{label}
+    <button
+      onClick={() => { onClick?.(); open(href); }}
+      className={cn(primary ? 'btn-red' : 'btn-line', 'w-full min-w-0')}
+    >
+      <Icon className="h-3.5 w-3.5 shrink-0" />{label}
     </button>
   );
 }
+
+const iconBtn = 'cut flex h-9 w-9 shrink-0 items-center justify-center bg-white/[0.05] text-white/65 shadow-[inset_0_0_0_1px_hsl(0_0%_100%/0.14)] transition-colors hover:bg-white/[0.1] hover:text-white';
 
 export default function ItemCard({ item }: { item: Listing }) {
   const label = labelOf(item);
   const upcoming = item.status === 'upcoming';
   const unavailable = item.status === 'unavailable';
   const hasActions = !upcoming && !unavailable && (item.downloadUrl || item.playUrl || item.howToUrl || item.websiteUrl);
+  const primaryHref = item.downloadUrl || item.playUrl;
 
   return (
-    <div className="lift group flex h-full flex-col overflow-hidden rounded-3xl border bg-card shadow-sm">
+    <article className="card lift group flex h-full flex-col overflow-hidden">
       <Link to={`/item/${item.id}`} className="relative block aspect-[16/10] overflow-hidden bg-muted">
-        {item.image
-          ? <img src={item.image} alt={item.title} loading="lazy" className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
-          : <div className="flex h-full items-center justify-center text-3xl font-semibold text-muted-foreground">{item.title.charAt(0)}</div>}
+        <SmartImage
+          src={item.image}
+          alt={item.title}
+          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+          fallback={<Monogram text={item.title} className="h-full w-full" />}
+        />
+        <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
         {(upcoming || unavailable) && (
-          <span className="absolute right-3 top-3 rounded-full bg-background/90 px-2.5 py-1 text-xs font-medium backdrop-blur">
+          <span className="absolute left-3 top-3 bg-background/90 px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/90 backdrop-blur">
             {upcoming ? 'Coming soon' : 'Unavailable'}
           </span>
         )}
       </Link>
       <div className="flex flex-1 flex-col gap-2 p-5">
-        <div className="flex items-center gap-2 text-xs">
-          {item.icon && <img src={item.icon} alt="" className="h-6 w-6 rounded-md object-cover" />}
-          <span className={cn('rounded-full px-2.5 py-0.5 font-medium', badgeClass[label] ?? 'bg-muted text-muted-foreground')}>{label}</span>
-          <span className="text-muted-foreground">{[item.itemType || item.platform, item.version && `v${item.version}`].filter(Boolean).join(' · ')}</span>
+        <div className="flex items-center gap-2.5 text-[11px] text-white/40">
+          <SmartImage src={item.icon} alt="" className="h-5 w-5 rounded-sm object-cover ring-1 ring-white/10" />
+          <span className={cn('chip', badgeClass[label] ?? 'text-muted-foreground')}>{label}</span>
+          <span className="truncate uppercase tracking-[0.12em]">{[item.itemType || item.platform, item.version && `v${item.version}`].filter(Boolean).join(' · ')}</span>
         </div>
-        <Link to={`/item/${item.id}`} className="text-base font-semibold leading-snug hover:text-primary">{item.title}</Link>
-        <p className="line-clamp-2 text-sm text-muted-foreground">{item.description}</p>
-        <div className="mt-auto flex items-center justify-between pt-2 text-xs text-muted-foreground">
-          {item.rating > 0 ? <span className="flex items-center gap-1"><Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />{item.rating.toFixed(1)}<span className="opacity-70">({item.ratingCount})</span></span> : <span />}
+        <Link to={`/item/${item.id}`} className="line-clamp-2 text-[15px] font-semibold leading-snug transition-colors group-hover:text-primary">{item.title}</Link>
+        <p className="line-clamp-2 text-[13px] leading-relaxed text-muted-foreground">{item.description}</p>
+        <div className="mt-auto flex items-center justify-between pt-3 text-[11px] text-white/45">
+          {item.rating > 0
+            ? <span className="flex items-center gap-1"><Star className="h-3 w-3 fill-amber-400 text-amber-400" />{item.rating.toFixed(1)}<span className="opacity-60">({item.ratingCount})</span></span>
+            : <span />}
           {upcoming && item.releaseDate
-            ? <span className="flex items-center gap-1"><Calendar className="h-3.5 w-3.5" />{new Date(item.releaseDate).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}</span>
-            : downloadText(item) && <span className="flex items-center gap-1"><Download className="h-3.5 w-3.5" />{downloadText(item)}</span>}
+            ? <span className="flex items-center gap-1"><Calendar className="h-3 w-3" />{new Date(item.releaseDate).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}</span>
+            : downloadText(item) && <span className="flex items-center gap-1"><Download className="h-3 w-3" />{downloadText(item)}</span>}
         </div>
         {hasActions && (
-          <div className="mt-2 flex flex-wrap gap-2">
-            {(item.downloadUrl || item.playUrl) && <Action href={item.downloadUrl || item.playUrl} icon={Download} label="Download" primary onClick={() => { track('click', `/item/${item.id}`, item.id); toast.success(`Opening ${item.title} download`); }} />}
-            {item.websiteUrl && <Action href={item.websiteUrl} icon={ExternalLink} label="Website" primary={!item.downloadUrl && !item.playUrl} onClick={() => track('website', `/item/${item.id}`, item.id)} />}
-            {item.howToUrl && <Action href={item.howToUrl} icon={PlayCircle} label="How to Use" onClick={() => track('howto', `/item/${item.id}`, item.id)} />}
+          <div className="mt-2 flex gap-2">
+            {primaryHref && (
+              <button
+                onClick={() => { track('click', `/item/${item.id}`, item.id); toast.success(`Opening ${item.title} download`); open(primaryHref); }}
+                className="btn-red btn-sm min-w-0 flex-1"
+              >
+                <Download className="h-3.5 w-3.5 shrink-0" />Download
+              </button>
+            )}
+            {item.websiteUrl && (
+              <a href={item.websiteUrl} target="_blank" rel="noopener noreferrer" aria-label={`${item.title} website`} title="Website"
+                onClick={() => track('website', `/item/${item.id}`, item.id)} className={iconBtn}>
+                <ExternalLink className="h-4 w-4" />
+              </a>
+            )}
+            {item.howToUrl && (
+              <a href={item.howToUrl} target="_blank" rel="noopener noreferrer" aria-label={`How to use ${item.title}`} title="How to use"
+                onClick={() => track('howto', `/item/${item.id}`, item.id)} className={iconBtn}>
+                <PlayCircle className="h-4 w-4" />
+              </a>
+            )}
           </div>
         )}
       </div>
-    </div>
+    </article>
   );
 }
 
 export function ItemCardSkeleton() {
   return (
-    <div className="overflow-hidden rounded-3xl border bg-card">
+    <div className="card overflow-hidden">
       <div className="aspect-[16/10] animate-pulse bg-muted" />
       <div className="space-y-3 p-5">
-        <div className="h-3 w-1/3 animate-pulse rounded bg-muted" />
-        <div className="h-4 w-2/3 animate-pulse rounded bg-muted" />
-        <div className="h-3 w-full animate-pulse rounded bg-muted" />
+        <div className="h-3 w-1/3 animate-pulse rounded-sm bg-muted" />
+        <div className="h-4 w-2/3 animate-pulse rounded-sm bg-muted" />
+        <div className="h-3 w-full animate-pulse rounded-sm bg-muted" />
       </div>
     </div>
   );
