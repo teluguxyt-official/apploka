@@ -1,10 +1,21 @@
-import { useTheme } from "next-themes"
+import * as React from "react"
 import { Toaster as Sonner } from "sonner"
 
 type ToasterProps = React.ComponentProps<typeof Sonner>
 
+/** Follows the app's own theme toggle (see components/Header.tsx). */
+function useAppTheme() {
+  const [dark, setDark] = React.useState(() => document.documentElement.classList.contains('dark'))
+  React.useEffect(() => {
+    const sync = () => setDark(document.documentElement.classList.contains('dark'))
+    window.addEventListener('txy-theme', sync)
+    return () => window.removeEventListener('txy-theme', sync)
+  }, [])
+  return dark ? 'dark' : 'light'
+}
+
 const Toaster = ({ ...props }: ToasterProps) => {
-  const { theme = "system" } = useTheme()
+  const theme = useAppTheme()
 
   return (
     <Sonner

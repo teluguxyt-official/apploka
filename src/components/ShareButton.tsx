@@ -32,12 +32,12 @@ export default function ShareButton({ url, title, text, image, meta, itemId, pat
     <>
       <button onClick={share} className="btn-line btn-sm"><Share2 className="h-3.5 w-3.5" />Share</button>
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogContent className="max-w-md rounded-lg border border-white/10 bg-card">
+        <DialogContent className="max-w-md rounded-lg border border-foreground/10 bg-card">
           <DialogHeader><DialogTitle className="tracking-tight">Share</DialogTitle><DialogDescription>Send this page to friends.</DialogDescription></DialogHeader>
-          <div className="flex gap-3 overflow-hidden rounded-md border border-white/[0.08] bg-background p-3">
+          <div className="flex gap-3 overflow-hidden rounded-md border border-foreground/[0.08] bg-background p-3">
             {image && <img src={image} alt="" className="h-16 w-16 shrink-0 rounded-sm object-cover" />}
-            <div className="min-w-0"><p className="truncate font-medium">{title}</p>{meta && <p className="truncate text-xs text-white/45">{meta}</p>}
-              <p className="line-clamp-2 text-xs text-white/45">{text}</p></div>
+            <div className="min-w-0"><p className="truncate font-medium">{title}</p>{meta && <p className="truncate text-xs text-foreground/45">{meta}</p>}
+              <p className="line-clamp-2 text-xs text-foreground/45">{text}</p></div>
           </div>
           <div className="flex gap-2"><input readOnly value={url} onFocus={(e) => e.target.select()} className="input min-w-0 flex-1 text-xs" />
             <button onClick={copy} aria-label="Copy link" className="btn-line btn-sm shrink-0 !px-3">{copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}</button></div>

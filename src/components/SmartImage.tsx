@@ -23,7 +23,7 @@ export function Monogram({ text, className }: { text: string; className?: string
       aria-hidden
       className={`flex items-center justify-center bg-[radial-gradient(circle_at_30%_20%,hsl(var(--primary)/0.32),transparent_62%),linear-gradient(160deg,hsl(222_30%_12%),hsl(222_36%_7%))] ${className ?? ''}`}
     >
-      <span className="font-display text-5xl leading-none text-white/25">{text.trim().charAt(0).toUpperCase() || 'A'}</span>
+      <span className="font-display text-5xl leading-none text-foreground/25">{text.trim().charAt(0).toUpperCase() || 'A'}</span>
     </div>
   );
 }

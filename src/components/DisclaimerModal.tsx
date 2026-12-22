@@ -33,16 +33,16 @@ export default function DisclaimerModal() {
 
   return (
     <Dialog open={open} onOpenChange={(o) => { if (!o) exit(); }}>
-      <DialogContent className="max-w-[calc(100vw-2rem)] rounded-lg border border-white/10 bg-card p-6 shadow-2xl sm:max-w-md [&>button]:hidden" onPointerDownOutside={(e) => e.preventDefault()}>
+      <DialogContent className="max-w-[calc(100vw-2rem)] rounded-lg border border-foreground/10 bg-card p-6 shadow-2xl sm:max-w-md [&>button]:hidden" onPointerDownOutside={(e) => e.preventDefault()}>
         <DialogHeader className="items-start space-y-2 text-left">
           <div className="mb-1 flex h-11 w-11 items-center justify-center rounded-md border border-primary/30 bg-primary/10"><ShieldAlert className="h-5 w-5 text-primary" /></div>
           <DialogTitle className="text-xl tracking-tight">Before you continue</DialogTitle>
           <DialogDescription>{settings.disclaimerText || `Please read and accept this notice to use ${settings.siteName}.`}</DialogDescription>
         </DialogHeader>
-        <ul className="flex flex-col gap-3 border-y border-white/[0.08] py-5 text-sm leading-relaxed text-white/65">
+        <ul className="flex flex-col gap-3 border-y border-foreground/[0.08] py-5 text-sm leading-relaxed text-foreground/65">
           {points.map((p) => <li key={p} className="flex gap-3"><span className="mt-2 h-px w-2.5 shrink-0 bg-primary" />{p}</li>)}
         </ul>
-        <p className="text-xs text-white/45">Read the full <Link to="/disclaimer" onClick={accept} className="text-primary underline-offset-2 hover:underline">disclaimer</Link>.</p>
+        <p className="text-xs text-foreground/45">Read the full <Link to="/disclaimer" onClick={accept} className="text-primary underline-offset-2 hover:underline">disclaimer</Link>.</p>
         <div className="mt-1 flex flex-col-reverse gap-2 sm:flex-row">
           <button onClick={exit} className="btn-line flex-1">Go back</button>
           <button onClick={accept} className="btn-red flex-1">I understand, continue</button>

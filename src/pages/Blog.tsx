@@ -15,7 +15,7 @@ export function PostCard({ post, large }: { post: BlogCard; large?: boolean }) {
           src={post.image}
           alt=""
           className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-          fallback={<div className="flex h-full min-h-40 items-center justify-center bg-[radial-gradient(circle_at_30%_20%,hsl(var(--primary)/0.28),transparent_62%),linear-gradient(160deg,hsl(222_30%_12%),hsl(222_36%_7%))]"><Newspaper className="h-8 w-8 text-white/25" /></div>}
+          fallback={<div className="flex h-full min-h-40 items-center justify-center bg-[radial-gradient(circle_at_30%_20%,hsl(var(--primary)/0.28),transparent_62%),linear-gradient(160deg,hsl(222_30%_12%),hsl(222_36%_7%))]"><Newspaper className="h-8 w-8 text-foreground/25" /></div>}
         />
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
       </div>
@@ -23,7 +23,7 @@ export function PostCard({ post, large }: { post: BlogCard; large?: boolean }) {
         <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-primary">{[post.category, fmtDate(post.publishDate)].filter(Boolean).join(' · ')}</p>
         <h3 className={cn('font-semibold leading-snug tracking-tight transition-colors group-hover:text-primary', large ? 'text-2xl md:text-[32px] md:leading-[1.12]' : 'text-base')}>{post.title}</h3>
         {post.excerpt && <p className={cn('text-sm leading-relaxed text-muted-foreground', large ? 'line-clamp-3 md:text-[15px]' : 'line-clamp-2')}>{post.excerpt}</p>}
-        <div className="mt-auto flex items-center justify-between pt-3 text-[11px] uppercase tracking-[0.16em] text-white/40">
+        <div className="mt-auto flex items-center justify-between pt-3 text-[11px] uppercase tracking-[0.16em] text-foreground/40">
           {post.author ? <span>By {post.author}</span> : <span />}
           <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1 group-hover:text-primary" />
         </div>
@@ -45,11 +45,11 @@ export default function Blog() {
       <h1 className="mt-3 text-4xl font-semibold tracking-tight md:text-6xl">Blog</h1>
       <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-muted-foreground">Guides, reviews and updates from the channel.</p>
       {cats.length > 2 && (
-        <div className="-mx-5 mt-8 flex gap-7 overflow-x-auto border-b border-white/[0.08] px-5 [scrollbar-width:none] md:mx-0 md:px-0">
+        <div className="-mx-5 mt-8 flex gap-7 overflow-x-auto border-b border-foreground/[0.08] px-5 [scrollbar-width:none] md:mx-0 md:px-0">
           {cats.map((c) => (
             <button key={c} onClick={() => setCat(c)}
               className={cn('relative shrink-0 pb-3 text-[11px] font-medium uppercase tracking-[0.2em] transition-colors after:absolute after:bottom-0 after:left-0 after:h-px after:bg-primary after:transition-all',
-                cat === c ? 'text-white after:w-full' : 'text-white/45 after:w-0 hover:text-white hover:after:w-full')}>
+                cat === c ? 'text-foreground after:w-full' : 'text-foreground/45 after:w-0 hover:text-foreground hover:after:w-full')}>
               {c}
             </button>
           ))}
@@ -58,8 +58,8 @@ export default function Blog() {
       <div className="mt-10">
         {loading ? <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">{[0, 1, 2].map((i) => <div key={i} className="h-72 animate-pulse rounded-md bg-muted" />)}</div>
           : !lead ? (
-            <div className="flex flex-col items-center gap-2 rounded-md border border-dashed border-white/10 px-6 py-16 text-center">
-              <Newspaper className="h-6 w-6 text-white/35" /><p className="mt-2 font-medium">No posts yet</p>
+            <div className="flex flex-col items-center gap-2 rounded-md border border-dashed border-foreground/10 px-6 py-16 text-center">
+              <Newspaper className="h-6 w-6 text-foreground/35" /><p className="mt-2 font-medium">No posts yet</p>
               <p className="text-sm text-muted-foreground">New articles will show up here once they're published.</p>
             </div>
           ) : (

@@ -20,7 +20,7 @@ const features = [
 
 export function Overview() {
   return (
-    <section id="how-it-works" className="section scroll-mt-20 border-t border-white/[0.06]">
+    <section id="how-it-works" className="section scroll-mt-20 border-t border-foreground/[0.06]">
       <div className="grid gap-12 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
         <Reveal>
           <p className="eyebrow">How it works</p>
@@ -32,7 +32,7 @@ export function Overview() {
         <div className="flex flex-col">
           {steps.map((s, i) => (
             <Reveal key={s.n} delay={i * 80}>
-              <div className="flex gap-6 border-t border-white/[0.08] py-7 first:border-t-0 first:pt-0 lg:first:border-t lg:first:pt-7">
+              <div className="flex gap-6 border-t border-foreground/[0.08] py-7 first:border-t-0 first:pt-0 lg:first:border-t lg:first:pt-7">
                 <span className="font-mono text-xs leading-6 text-primary">{s.n}</span>
                 <div>
                   <p className="text-lg font-semibold tracking-tight">{s.title}</p>
@@ -49,7 +49,7 @@ export function Overview() {
 
 export function Features() {
   return (
-    <section className="section border-t border-white/[0.06]">
+    <section className="section border-t border-foreground/[0.06]">
       <Reveal>
         <p className="eyebrow">Why App Loka</p>
         <h2 className="section-title">Simple, safe and fast.</h2>
@@ -57,7 +57,7 @@ export function Features() {
       <div className="mt-10 grid grid-cols-1 gap-x-14 sm:grid-cols-2">
         {features.map(({ Icon, title, desc }) => (
           <Reveal key={title}>
-            <div className="flex gap-4 border-t border-white/[0.08] py-6">
+            <div className="flex gap-4 border-t border-foreground/[0.08] py-6">
               <Icon className="mt-0.5 h-[18px] w-[18px] shrink-0 text-primary" />
               <div>
                 <p className="font-medium">{title}</p>

@@ -15,15 +15,15 @@ function BackToTop() {
     <button
       aria-label="Back to top"
       onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-      className={`cut fixed bottom-[calc(9rem+env(safe-area-inset-bottom))] right-4 z-40 flex h-10 w-10 items-center justify-center bg-background text-white/70 shadow-[inset_0_0_0_1px_hsl(0_0%_100%/0.16)] transition-all hover:text-white md:bottom-[5.5rem] md:right-6 ${show ? 'opacity-100' : 'pointer-events-none translate-y-3 opacity-0'}`}
+      className={`cut fixed bottom-[calc(9rem+env(safe-area-inset-bottom))] right-4 z-40 flex h-10 w-10 items-center justify-center bg-background text-foreground/70 shadow-[inset_0_0_0_1px_hsl(var(--foreground)/0.14)] transition-all hover:text-foreground md:bottom-[5.5rem] md:right-6 ${show ? 'opacity-100' : 'pointer-events-none translate-y-3 opacity-0'}`}
     >
       <ArrowUp className="h-4 w-4" />
     </button>
   );
 }
 
-const heading = 'text-[11px] font-semibold uppercase tracking-[0.22em] text-white/40';
-const linkCls = 'text-sm text-white/65 transition-colors hover:text-white';
+const heading = 'text-[11px] font-semibold uppercase tracking-[0.22em] text-foreground/40';
+const linkCls = 'text-sm text-foreground/65 transition-colors hover:text-foreground';
 
 const Col = ({ title, rows }: { title: string; rows: [string, string][] }) => (
   <div className="flex flex-col gap-3">
@@ -42,19 +42,19 @@ export default function Footer() {
   ].filter((s) => s.href);
 
   return (
-    <footer className="border-t border-white/[0.07] bg-background">
+    <footer className="border-t border-foreground/[0.07] bg-background">
       <div className="mx-auto grid max-w-6xl grid-cols-2 gap-10 px-5 py-14 md:grid-cols-5 md:px-8">
         <div className="col-span-2 flex flex-col gap-5">
-          <Link to="/" className="flex w-fit items-center gap-3">
-            <img src={settings.logoUrl} alt="" className="h-9 w-9 rounded-full object-cover ring-1 ring-white/20" />
-            <span className="text-lg font-semibold tracking-tight">{settings.siteName}</span>
+          <Link to="/" className="flex w-fit items-center">
+            <img src="/app-loka-logo.png" alt={settings.siteName} width={760} height={125} className="h-9 w-auto dark:hidden" />
+            <img src="/app-loka-logo-ondark.png" alt={settings.siteName} width={760} height={125} className="hidden h-9 w-auto dark:block" />
           </Link>
-          <p className="max-w-xs text-sm leading-relaxed text-white/55">{settings.footerText}</p>
+          <p className="max-w-xs text-sm leading-relaxed text-foreground/55">{settings.footerText}</p>
           {socials.length > 0 && (
             <div className="flex gap-2">
               {socials.map(({ Icon, href, label }) => (
                 <a key={label} href={href} target="_blank" rel="noreferrer" aria-label={label}
-                  className="flex h-9 w-9 items-center justify-center rounded-full bg-white/[0.06] text-white/70 transition-colors hover:bg-primary hover:text-white">
+                  className="flex h-9 w-9 items-center justify-center rounded-full bg-foreground/[0.06] text-foreground/70 transition-colors hover:bg-primary hover:text-foreground">
                   <Icon className="h-4 w-4" />
                 </a>
               ))}
@@ -71,8 +71,8 @@ export default function Footer() {
           {settings.contactEmail && <a href={`mailto:${settings.contactEmail}`} className={linkCls}>Contact</a>}
         </div>
       </div>
-      <div className="border-t border-white/[0.07]">
-        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-6 text-xs text-white/40 md:flex-row md:justify-between md:px-8">
+      <div className="border-t border-foreground/[0.07]">
+        <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-6 text-xs text-foreground/40 md:flex-row md:justify-between md:px-8">
           <p>© {new Date().getFullYear()} {settings.siteName}. All rights reserved.</p>
           <p className="max-w-xl leading-relaxed md:text-right">Content is for informational and educational purposes only and is not financial or investment advice. Do your own research. Third-party downloads are used at your own risk.</p>
         </div>

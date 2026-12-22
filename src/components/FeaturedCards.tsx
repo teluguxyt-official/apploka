@@ -15,7 +15,7 @@ export default function FeaturedCards() {
   if (!loading && !listings.some((i) => i.featured && i.status !== 'upcoming')) return null;
 
   return (
-    <section className="section border-t border-white/[0.06]">
+    <section className="section border-t border-foreground/[0.06]">
       <Reveal className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="eyebrow">Featured</p>
@@ -29,7 +29,7 @@ export default function FeaturedCards() {
                 onClick={() => setFilter(f)}
                 className={cn(
                   'relative pb-1.5 text-[11px] font-medium uppercase tracking-[0.2em] transition-colors after:absolute after:bottom-0 after:left-0 after:h-px after:bg-primary after:transition-all',
-                  filter === f ? 'text-white after:w-full' : 'text-white/45 after:w-0 hover:text-white hover:after:w-full',
+                  filter === f ? 'text-foreground after:w-full' : 'text-foreground/45 after:w-0 hover:text-foreground hover:after:w-full',
                 )}
               >
                 {f}
@@ -43,10 +43,10 @@ export default function FeaturedCards() {
           : list.map((item) => <div key={item.id} className="page-fade"><ItemCard item={item} /></div>)}
       </div>
       {!loading && !list.length && (
-        <div className="mt-6 rounded-md border border-dashed border-white/10 p-10 text-center text-sm text-muted-foreground">No featured items in this category yet.</div>
+        <div className="mt-6 rounded-md border border-dashed border-foreground/10 p-10 text-center text-sm text-muted-foreground">No featured items in this category yet.</div>
       )}
       <div className="mt-10 flex justify-end">
-        <Link to="/apps" className="group inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/70 transition-colors hover:text-primary">
+        <Link to="/apps" className="group inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.2em] text-foreground/70 transition-colors hover:text-primary">
           Browse the full library <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
         </Link>
       </div>

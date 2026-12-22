@@ -5,12 +5,66 @@
 @tailwind utilities;
 
 /*
- * App Loka design tokens — one dark, cinematic theme: ink-navy stage, crimson
- * accent, hairline borders, brush display type for the hero only. The site is
- * dark-first by design, so :root and .dark carry the same palette.
+ * App Loka design tokens — ink-navy dark theme (default) and a clean paper
+ * light theme. Every colour lives here; components only use semantic tokens.
  */
 @layer base {
-  :root,
+  :root {
+    color-scheme: light;
+
+    --background: 30 24% 97%;
+    --foreground: 222 40% 9%;
+    --muted: 220 14% 92%;
+    --muted-foreground: 220 10% 38%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 40% 9%;
+    --border: 220 12% 86%;
+    --input: 220 12% 82%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 40% 9%;
+    --primary: 355 82% 47%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 220 14% 92%;
+    --secondary-foreground: 222 40% 9%;
+    --accent: 355 82% 47%;
+    --accent-foreground: 0 0% 100%;
+    --gold: 38 92% 46%;
+    --destructive: 355 82% 47%;
+    --destructive-foreground: 0 0% 100%;
+    --ring: 355 82% 50%;
+    --radius: 0.5rem;
+
+    --frame-from: 355 52% 90%;
+    --frame-to: 220 18% 92%;
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 220 10% 30%;
+    --sidebar-primary: 355 82% 47%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 14% 93%;
+    --sidebar-accent-foreground: 222 40% 9%;
+    --sidebar-border: 220 12% 86%;
+    --sidebar-ring: 355 82% 50%;
+
+    --chart-1: 355 82% 47%;
+    --chart-2: 38 92% 46%;
+    --chart-3: 25 92% 50%;
+    --chart-4: 270 70% 54%;
+    --chart-5: 210 88% 46%;
+
+    --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+    --font-mono: 'Geist Mono', ui-monospace, monospace;
+
+    --shadow-sm: 0 1px 2px rgb(15 20 40 / 0.06);
+    --shadow: 0 2px 10px rgb(15 20 40 / 0.08);
+    --shadow-md: 0 10px 30px rgb(15 20 40 / 0.1);
+    --shadow-lg: 0 20px 50px rgb(15 20 40 / 0.12);
+    --shadow-xl: 0 30px 70px rgb(15 20 40 / 0.14);
+    --shadow-2xl: 0 40px 90px rgb(15 20 40 / 0.16);
+
+    --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
   .dark {
     color-scheme: dark;
 
@@ -95,9 +149,9 @@
     position: relative;
     overflow: clip;
     background: hsl(var(--background));
-    border: 1px solid hsl(0 0% 100% / 0.07);
+    border: 1px solid hsl(var(--foreground) / 0.08);
     border-radius: 28px;
-    box-shadow: 0 40px 120px -40px rgb(0 0 0 / 0.8);
+    box-shadow: 0 40px 120px -40px hsl(var(--foreground) / 0.35);
   }
   @media (max-width: 767px) {
     .stage { border-radius: 0; border-inline: 0; box-shadow: none; }
@@ -131,7 +185,7 @@
   .section {
     @apply mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-24;
   }
-  .hairline { height: 1px; background: linear-gradient(90deg, transparent, hsl(0 0% 100% / 0.12), transparent); }
+  .hairline { height: 1px; background: linear-gradient(90deg, transparent, hsl(var(--foreground) / 0.14), transparent); }
 
   /* ---- Buttons: chamfered corners ---------------------------------------- */
   .cut {
@@ -143,26 +197,26 @@
     height: 44px;
     white-space: nowrap;
   }
-  .btn:focus-visible { outline: none; box-shadow: inset 0 0 0 2px hsl(0 0% 100% / 0.9); }
+  .btn:focus-visible { outline: none; box-shadow: inset 0 0 0 2px hsl(var(--foreground) / 0.85); }
   .btn-red {
     @apply btn cut text-primary-foreground;
     background: linear-gradient(180deg, hsl(355 84% 54%), hsl(355 84% 42%));
-    box-shadow: 0 12px 30px -12px hsl(var(--primary) / 0.75), inset 0 1px 0 hsl(0 0% 100% / 0.22);
+    box-shadow: 0 12px 30px -12px hsl(var(--primary) / 0.75), inset 0 1px 0 rgb(255 255 255 / 0.22);
   }
   .btn-red:hover { filter: brightness(1.12); transform: translateY(-1px); }
   .btn-red:active { transform: translateY(0); }
   .btn-line {
     @apply btn cut text-foreground;
-    background: hsl(0 0% 100% / 0.05);
-    box-shadow: inset 0 0 0 1px hsl(0 0% 100% / 0.16);
+    background: hsl(var(--foreground) / 0.04);
+    box-shadow: inset 0 0 0 1px hsl(var(--foreground) / 0.16);
   }
-  .btn-line:hover { background: hsl(0 0% 100% / 0.1); }
+  .btn-line:hover { background: hsl(var(--foreground) / 0.09); }
   .btn-sm { height: 36px; padding-inline: 1rem; font-size: 11px; }
 
   /* ---- Surfaces ---------------------------------------------------------- */
   .card {
     @apply rounded-md border bg-card;
-    border-color: hsl(0 0% 100% / 0.08);
+    border-color: hsl(var(--foreground) / 0.09);
   }
   .lift {
     transition: transform 0.35s var(--ease-out), border-color 0.3s ease, box-shadow 0.35s ease;
@@ -183,7 +237,7 @@
   }
   .input {
     @apply h-11 w-full rounded-md border bg-background/60 px-4 text-sm text-foreground outline-none transition-colors;
-    border-color: hsl(0 0% 100% / 0.12);
+    border-color: hsl(var(--foreground) / 0.14);
   }
   .input:focus { border-color: hsl(var(--primary) / 0.7); }
 
@@ -192,20 +246,20 @@
     font-family: 'Sedgwick Ave Display', var(--font-sans);
     font-weight: 400;
     line-height: 0.78;
-    color: hsl(0 0% 100% / 0.92);
+    color: hsl(var(--foreground) / 0.1);
     text-transform: uppercase;
     letter-spacing: 0.01em;
     user-select: none;
   }
+  .dark .hero-brush { color: hsl(0 0% 100% / 0.92); }
   .hero-art {
-    -webkit-mask-image: radial-gradient(ellipse 66% 62% at 50% 48%, #000 34%, transparent 80%);
-    mask-image: radial-gradient(ellipse 66% 62% at 50% 48%, #000 34%, transparent 80%);
-    mix-blend-mode: screen;
+    filter: drop-shadow(0 24px 50px hsl(var(--foreground) / 0.14));
   }
+  .dark .hero-art { mix-blend-mode: screen; filter: none; }
   .grid-lines {
     background-image:
-      linear-gradient(hsl(0 0% 100% / 0.03) 1px, transparent 1px),
-      linear-gradient(90deg, hsl(0 0% 100% / 0.03) 1px, transparent 1px);
+      linear-gradient(hsl(var(--foreground) / 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--foreground) / 0.04) 1px, transparent 1px);
     background-size: 64px 64px;
   }
 

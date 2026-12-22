@@ -20,21 +20,21 @@ export default function CategoryCards() {
           <h2 className="section-title">Apps, games, products<br className="hidden sm:block" /> and guides, in one place.</h2>
         </div>
       </Reveal>
-      <div className="mt-12 grid gap-px overflow-hidden rounded-md border border-white/[0.08] bg-white/[0.08] sm:grid-cols-2 lg:grid-cols-4">
+      <div className="mt-12 grid gap-px overflow-hidden rounded-md border border-foreground/[0.08] bg-foreground/[0.08] sm:grid-cols-2 lg:grid-cols-4">
         {cards.map(({ Icon, title, desc, to, key }, i) => {
           const count = key === 'Blog' ? blogs.length : listings.filter((l) => l.category === key && l.status !== 'upcoming').length;
           return (
             <Reveal key={title} delay={i * 70}>
               <Link to={to} className="group flex h-full flex-col bg-background p-6 transition-colors hover:bg-card">
                 <div className="flex items-start justify-between">
-                  <span className="font-mono text-xs text-white/30">{String(i + 1).padStart(2, '0')}</span>
-                  <Icon className="h-5 w-5 text-white/35 transition-colors group-hover:text-primary" />
+                  <span className="font-mono text-xs text-foreground/30">{String(i + 1).padStart(2, '0')}</span>
+                  <Icon className="h-5 w-5 text-foreground/35 transition-colors group-hover:text-primary" />
                 </div>
                 <div className="mt-14 flex-1">
                   <p className="text-xl font-semibold tracking-tight group-hover:text-primary">{title}</p>
                   <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{desc}</p>
                 </div>
-                <div className="mt-6 flex items-center justify-between border-t border-white/[0.07] pt-4 text-[11px] uppercase tracking-[0.18em] text-white/45">
+                <div className="mt-6 flex items-center justify-between border-t border-foreground/[0.07] pt-4 text-[11px] uppercase tracking-[0.18em] text-foreground/45">
                   <span>{count > 0 ? `${count} available` : 'Coming soon'}</span>
                   <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary" />
                 </div>

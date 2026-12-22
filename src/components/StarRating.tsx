@@ -31,10 +31,10 @@ export default function StarRating({ itemId, rating, count }: { itemId: string; 
 
   const shown = hover || mine;
   return (
-    <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-white/[0.08] pt-6">
+    <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-foreground/[0.08] pt-6">
       <div>
         <p className="font-medium">{mine ? 'Your rating' : 'Rate this'}</p>
-        <p className="mt-1 text-sm text-white/45">
+        <p className="mt-1 text-sm text-foreground/45">
           {count > 0 ? `${rating.toFixed(1)} average · ${count} rating${count === 1 ? '' : 's'}` : 'No ratings yet — be the first.'}
         </p>
       </div>
@@ -42,7 +42,7 @@ export default function StarRating({ itemId, rating, count }: { itemId: string; 
         {[1, 2, 3, 4, 5].map((n) => (
           <button key={n} disabled={!!mine || busy} onClick={() => rate(n)} onMouseEnter={() => !mine && setHover(n)}
             aria-label={`${n} star${n > 1 ? 's' : ''}`} className="p-1 transition-transform enabled:hover:scale-110 disabled:cursor-default">
-            <Star className={cn('h-6 w-6', n <= shown ? 'fill-amber-400 text-amber-400' : 'text-white/20')} />
+            <Star className={cn('h-6 w-6', n <= shown ? 'fill-amber-400 text-amber-400' : 'text-foreground/20')} />
           </button>
         ))}
       </div>

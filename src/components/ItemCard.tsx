@@ -30,7 +30,7 @@ export function Action({ href, icon: Icon, label, primary, onClick }: { href: st
   );
 }
 
-const iconBtn = 'cut flex h-9 w-9 shrink-0 items-center justify-center bg-white/[0.05] text-white/65 shadow-[inset_0_0_0_1px_hsl(0_0%_100%/0.14)] transition-colors hover:bg-white/[0.1] hover:text-white';
+const iconBtn = 'cut flex h-9 w-9 shrink-0 items-center justify-center bg-foreground/[0.05] text-foreground/65 shadow-[inset_0_0_0_1px_hsl(var(--foreground)/0.12)] transition-colors hover:bg-foreground/[0.1] hover:text-foreground';
 
 export default function ItemCard({ item }: { item: Listing }) {
   const label = labelOf(item);
@@ -50,20 +50,20 @@ export default function ItemCard({ item }: { item: Listing }) {
         />
         <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
         {(upcoming || unavailable) && (
-          <span className="absolute left-3 top-3 bg-background/90 px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-white/90 backdrop-blur">
+          <span className="absolute left-3 top-3 bg-background/90 px-2 py-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-foreground/90 backdrop-blur">
             {upcoming ? 'Coming soon' : 'Unavailable'}
           </span>
         )}
       </Link>
       <div className="flex flex-1 flex-col gap-2 p-5">
-        <div className="flex items-center gap-2.5 text-[11px] text-white/40">
-          <SmartImage src={item.icon} alt="" className="h-5 w-5 rounded-sm object-cover ring-1 ring-white/10" />
+        <div className="flex items-center gap-2.5 text-[11px] text-foreground/40">
+          <SmartImage src={item.icon} alt="" className="h-5 w-5 rounded-sm object-cover ring-1 ring-foreground/10" />
           <span className={cn('chip', badgeClass[label] ?? 'text-muted-foreground')}>{label}</span>
           <span className="truncate uppercase tracking-[0.12em]">{[item.itemType || item.platform, item.version && `v${item.version}`].filter(Boolean).join(' · ')}</span>
         </div>
         <Link to={`/item/${item.id}`} className="line-clamp-2 text-[15px] font-semibold leading-snug transition-colors group-hover:text-primary">{item.title}</Link>
         <p className="line-clamp-2 text-[13px] leading-relaxed text-muted-foreground">{item.description}</p>
-        <div className="mt-auto flex items-center justify-between pt-3 text-[11px] text-white/45">
+        <div className="mt-auto flex items-center justify-between pt-3 text-[11px] text-foreground/45">
           {item.rating > 0
             ? <span className="flex items-center gap-1"><Star className="h-3 w-3 fill-amber-400 text-amber-400" />{item.rating.toFixed(1)}<span className="opacity-60">({item.ratingCount})</span></span>
             : <span />}
