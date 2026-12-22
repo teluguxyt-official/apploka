@@ -124,6 +124,7 @@ export default function Hero() {
               width={800}
               height={1062}
               loading="eager"
+              {...{ fetchpriority: 'high' }}
               decoding="async"
               className="hero-art relative z-10 aspect-[3/4] h-[34svh] max-h-[400px] w-auto object-contain md:h-[43svh] md:max-h-[470px]"
             />

@@ -1,9 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { collection, getDocs, limit, orderBy, query, QueryConstraint, Timestamp, where } from 'firebase/firestore';
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { Download, Eye, Globe, PlayCircle, Share2, Star, Users } from 'lucide-react';
-import { db } from '../lib/firebase';
 import { StatDoc } from '../lib/schema';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -11,7 +9,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { cn } from '@/lib/utils';
 import { useAllBlogs, useAllListings, useRatings } from './data';
 import { useCol } from './useAdmin';
-import { Ev } from './events';
+import { useEventsSince } from './events';
 import { PageHeader, StatCard } from './shared';
 
 type Range = 'today' | '7' | '30' | 'all';
@@ -27,16 +25,11 @@ function since(r: Range) {
 }
 
 function useRangeEvents(r: Range) {
-  const [ev, setEv] = useState<Ev[] | null>(null);
-  useEffect(() => {
-    setEv(null);
-    const s = since(r); const q: QueryConstraint[] = [orderBy('createdAt', 'desc'), limit(20000)];
-    if (s) q.unshift(where('createdAt', '>=', Timestamp.fromDate(s)));
-    getDocs(query(collection(db, 'events'), ...q))
-      .then((snap) => setEv(snap.docs.map((d) => { const x = d.data(); return { type: x.type, path: x.path, itemId: x.itemId ?? '', visitorId: x.visitorId ?? '', at: (x.createdAt as Timestamp)?.toDate() ?? new Date() }; })))
-      .catch((e) => { console.error(e); setEv([]); });
-  }, [r]);
-  return ev;
+  // A fixed timestamp per range keeps the in-memory event cache usable while
+  // moving between this screen and the Dashboard.
+  const [from, setFrom] = useState<Date | null>(() => since(r));
+  useEffect(() => { setFrom(since(r)); }, [r]);
+  return useEventsSince(from);
 }
 
 export default function ViewAnalytics() {
@@ -86,7 +79,7 @@ export default function ViewAnalytics() {
       <PageHeader title="View Analytics" sub={`${label} · anonymous visitor IDs only, no personal data`}
         action={<Tabs value={range} onValueChange={(v) => setRange(v as Range)}><TabsList><TabsTrigger value="today">Today</TabsTrigger><TabsTrigger value="7">7 days</TabsTrigger><TabsTrigger value="30">30 days</TabsTrigger><TabsTrigger value="all">All time</TabsTrigger></TabsList></Tabs>} />
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        <StatCard label="Page views" value={events ? views.length.toLocaleString() : '…'} hint={range === 'all' && events?.length === 20000 ? 'Latest 20,000 events' : label} Icon={Eye} />
+        <StatCard label="Page views" value={events ? views.length.toLocaleString() : '…'} hint={range === 'all' && events?.length === 10000 ? 'Latest 10,000 events' : label} Icon={Eye} />
         <StatCard label="Unique visitors" value={events ? new Set(views.map((e) => e.visitorId)).size.toLocaleString() : '…'} hint={`${users.length} signed-in accounts`} Icon={Users} />
         <StatCard label="Downloads / opens" value={tot.downloads.toLocaleString()} hint={`${tot.website} website · ${tot.howto} how-to`} Icon={Download} />
         <StatCard label="Ratings" value={rangeRatings.length} hint={`${tot.shares} shares`} Icon={Star} />

@@ -82,10 +82,14 @@ export default function MediaCarousel({ items, title }: { items: MediaItem[]; ti
 
   useEffect(() => { if (index >= count) setIndex(Math.max(0, count - 1)); }, [count, index]);
 
-  // Keep the active thumbnail in view.
+  // Centre the active thumbnail inside the strip without touching the page
+  // scroll — scrollIntoView would drag the whole page down to the carousel.
   useEffect(() => {
-    const el = strip.current?.children[index] as HTMLElement | undefined;
-    el?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    const box = strip.current;
+    const el = box?.children[index] as HTMLElement | undefined;
+    if (!box || !el) return;
+    const left = el.getBoundingClientRect().left - box.getBoundingClientRect().left + box.scrollLeft;
+    box.scrollTo({ left: left - (box.clientWidth - el.offsetWidth) / 2, behavior: 'smooth' });
   }, [index]);
 
   useEffect(() => {

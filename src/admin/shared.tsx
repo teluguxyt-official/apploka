@@ -14,8 +14,40 @@ import { cn } from '@/lib/utils';
 export function PageHeader({ title, sub, action }: { title: string; sub?: string; action?: ReactNode }) {
   return (
     <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
-      <div><h1 className="text-2xl font-semibold tracking-tight">{title}</h1>{sub && <p className="mt-1 text-sm text-muted-foreground">{sub}</p>}</div>
-      {action}
+      <div className="min-w-0">
+        <h1 className="text-[22px] font-semibold leading-tight tracking-tight">{title}</h1>
+        {sub && <p className="mt-1 text-[13px] text-muted-foreground">{sub}</p>}
+      </div>
+      {action && <div className="flex shrink-0 flex-wrap items-center gap-2">{action}</div>}
+    </div>
+  );
+}
+
+/** A titled card for a group of controls on an admin screen. */
+export function Panel({ title, description, action, children, className }: {
+  title?: string; description?: string; action?: ReactNode; children: ReactNode; className?: string;
+}) {
+  return (
+    <section className={cn('rounded-2xl border bg-card shadow-[0_1px_2px_rgb(0_0_0/0.04)]', className)}>
+      {(title || action) && (
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b px-4 py-3">
+          <div className="min-w-0">
+            {title && <h2 className="text-sm font-medium">{title}</h2>}
+            {description && <p className="mt-0.5 text-xs text-muted-foreground">{description}</p>}
+          </div>
+          {action}
+        </div>
+      )}
+      <div className="p-4">{children}</div>
+    </section>
+  );
+}
+
+export function EmptyState({ title, hint }: { title: string; hint?: string }) {
+  return (
+    <div className="px-4 py-12 text-center">
+      <p className="text-sm font-medium">{title}</p>
+      {hint && <p className="mt-1 text-xs text-muted-foreground">{hint}</p>}
     </div>
   );
 }
@@ -52,10 +84,13 @@ export function ImageField({ value, onChange }: { value: string; onChange: (v: s
 
 export function StatCard({ label, value, hint, Icon }: { label: string; value: ReactNode; hint?: string; Icon: typeof Upload }) {
   return (
-    <div className="rounded-2xl border bg-card p-4 shadow-sm">
-      <div className="flex items-center justify-between text-sm text-muted-foreground">{label}<Icon className="h-4 w-4" /></div>
-      <p className="mt-2 text-2xl font-semibold tabular-nums">{value}</p>
-      {hint && <p className="mt-0.5 text-xs text-muted-foreground">{hint}</p>}
+    <div className="rounded-2xl border bg-card p-4 shadow-[0_1px_2px_rgb(0_0_0/0.04)]">
+      <div className="flex items-start justify-between gap-2">
+        <span className="text-xs font-medium uppercase tracking-wide text-muted-foreground">{label}</span>
+        <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-muted text-muted-foreground"><Icon className="h-3.5 w-3.5" /></span>
+      </div>
+      <p className="mt-2 text-2xl font-semibold tabular-nums tracking-tight">{value}</p>
+      {hint && <p className="mt-0.5 text-[11px] leading-snug text-muted-foreground">{hint}</p>}
     </div>
   );
 }

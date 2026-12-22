@@ -42,7 +42,7 @@ export function Action({ href, icon: Icon, label, primary, className, onClick }:
   );
 }
 
-export default function ItemCard({ item }: { item: Listing }) {
+export default function ItemCard({ item, priority }: { item: Listing; priority?: boolean }) {
   const label = labelOf(item);
   const upcoming = item.status === 'upcoming';
   const unavailable = item.status === 'unavailable';
@@ -55,6 +55,8 @@ export default function ItemCard({ item }: { item: Listing }) {
         <SmartImage
           src={item.image}
           alt={item.title}
+          loading={priority ? 'eager' : 'lazy'}
+          priority={priority}
           className="h-full w-full object-cover group-hover:scale-[1.05]"
           fallback={<Monogram text={item.title} className="h-full w-full" />}
         />

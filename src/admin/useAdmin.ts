@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { onAuthStateChanged, signInWithPopup, signOut, User } from 'firebase/auth';
 import { collection, doc, getDoc, onSnapshot, serverTimestamp, setDoc, writeBatch, QueryConstraint, query } from 'firebase/firestore';
 import { auth, db, googleProvider } from '../lib/firebase';
+import { clearCache, readCache, writeCache } from './cache';
 
 export type AdminState = { user: User | null; isAdmin: boolean; loading: boolean; error: string; ownerEmail: string };
 
@@ -41,7 +42,7 @@ export function useAdmin(): AdminState {
 }
 
 export const signInGoogle = () => signInWithPopup(auth, googleProvider);
-export const signOutAdmin = () => signOut(auth);
+export const signOutAdmin = () => { clearCache(); return signOut(auth); };
 
 /* ------------------------------------------------------------------ *
  * Admin data reads: a rejected read (rules/sign-in) must never look
@@ -63,12 +64,15 @@ export function useDataError(): DataError | null {
   return err;
 }
 
-/** Live collection subscription for admin screens. */
+/** Live collection subscription for admin screens, seeded from the local cache. */
 export function useCol<T>(name: string, map: (d: Record<string, unknown> & { id: string }) => T, ...q: QueryConstraint[]) {
-  const [rows, setRows] = useState<T[] | null>(null);
+  const cached = q.length === 0;
+  const [rows, setRows] = useState<T[] | null>(() => (cached ? readCache<T>(name) : null));
   useEffect(() => onSnapshot(query(collection(db, name), ...q),
     (s) => {
-      setRows(s.docs.map((d) => map({ ...d.data(), id: d.id })));
+      const mapped = s.docs.map((d) => map({ ...d.data(), id: d.id }));
+      setRows(mapped);
+      if (cached) writeCache(name, mapped);
       if (dataError?.name === name) { dataError = null; dataErrorListeners.forEach((l) => l(null)); }
     },
     (e) => { console.error(name, e); reportDataError(name, e); setRows([]); },

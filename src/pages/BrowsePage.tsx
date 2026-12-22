@@ -132,7 +132,7 @@ export default function BrowsePage({ category, title, subtitle }: { category: 'A
         ) : shown.length ? (
           <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {shown.map((i, n) => (
-              <Reveal key={i.id} delay={(n % 3) * 60} className="h-full"><ItemCard item={i} /></Reveal>
+              <Reveal key={i.id} delay={(n % 3) * 60} className="h-full"><ItemCard item={i} priority={n < 3} /></Reveal>
             ))}
           </div>
         ) : (

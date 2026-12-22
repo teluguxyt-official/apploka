@@ -211,9 +211,9 @@
   /* ---- Media: images ease in as they decode ------------------------------ */
   img.smart-img {
     opacity: 0;
-    filter: blur(10px);
+    filter: blur(6px);
     scale: 1.02;
-    transition: opacity 0.7s var(--ease-out), filter 0.7s var(--ease-out), scale 0.7s var(--ease-out), transform 0.7s var(--ease-out);
+    transition: opacity 0.45s var(--ease-out), filter 0.45s var(--ease-out), scale 0.45s var(--ease-out), transform 0.45s var(--ease-out);
   }
   img.smart-img[data-loaded='true'] { opacity: 1; filter: none; scale: 1; }
 

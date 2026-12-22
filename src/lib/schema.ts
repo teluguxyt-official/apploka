@@ -87,7 +87,7 @@ export const settingsSchema = z.object({
 export type Settings = z.infer<typeof settingsSchema>;
 
 export const defaultSettings: Settings = {
-  siteName: 'App Loka', logoUrl: LOGO, faviconUrl: LOGO,
+  siteName: 'App Loka', logoUrl: LOGO, faviconUrl: '/favicon.png',
   heroTitle: 'Apps, games and products.',
   heroSubtitle: 'Find the apps, games and products featured on the channel, with clear details and safe links.',
   youtube: '', telegram: '', instagram: '', whatsapp: '', contactEmail: '',
@@ -110,7 +110,8 @@ export const toSettings = (d: Raw | null): Settings => {
   }
   if (!out.siteName || /telugu x yt/i.test(String(out.siteName))) out.siteName = 'App Loka';
   if (!out.logoUrl) out.logoUrl = LOGO;
-  if (!out.faviconUrl) out.faviconUrl = LOGO;
+  // A site that still stores the old third-party default gets the bundled icon instead.
+  if (!out.faviconUrl || out.faviconUrl === LOGO) out.faviconUrl = '/favicon.png';
   // Tolerate a bare "@handle" saved in the Telegram field: the floating button needs a real URL.
   out.telegram = normalizeTelegram(String(out.telegram ?? ''));
   return out as Settings;

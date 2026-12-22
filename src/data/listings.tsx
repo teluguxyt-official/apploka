@@ -57,8 +57,9 @@ export function ListingsProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (!value.settings.faviconUrl) return;
-    let link = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
-    if (!link) { link = document.createElement('link'); link.rel = 'icon'; document.head.appendChild(link); }
+    // The 192px PNG is the one that is swapped; the .ico and apple-touch-icon stay as shipped.
+    let link = document.querySelector<HTMLLinkElement>('link[rel="icon"][type="image/png"]');
+    if (!link) { link = document.createElement('link'); link.rel = 'icon'; link.type = 'image/png'; document.head.appendChild(link); }
     link.href = value.settings.faviconUrl;
   }, [value.settings.faviconUrl]);
 

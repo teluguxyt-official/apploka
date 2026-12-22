@@ -1,5 +1,5 @@
 import { BrowserRouter, Route, Routes, useLocation } from 'react-router-dom';
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { Toaster } from '@/components/ui/sonner';
 import Header from './components/Header';
 import BottomNav from './components/BottomNav';
@@ -17,14 +17,12 @@ import AdTags from './components/AdTags';
 import BrowsePage from './pages/BrowsePage';
 import ItemDetail from './pages/ItemDetail';
 import Blog from './pages/Blog';
-import BlogPost from './pages/BlogPost';
 import Privacy from './pages/Privacy';
 import Disclaimer from './pages/Disclaimer';
 import Maintenance from './pages/Maintenance';
 import Terms from './pages/Terms';
 import SearchPage from './pages/SearchPage';
 import { ListingsProvider, useSite } from './data/listings';
-import AdminApp from './admin/AdminApp';
 import SideRail from './components/SideRail';
 import { PUBLIC_PAGES } from './lib/seo';
 import { useSeo } from './lib/useSeo';
@@ -33,6 +31,14 @@ import { cn } from '@/lib/utils';
 import { refreshScroll, scrollToElement, scrollToTop, SmoothScroll } from './lib/smooth-scroll';
 
 applyInitialTheme();
+
+// The admin panel carries its own libraries (charts, rich-text editor), so it is
+// loaded only when someone opens /weback30 — the public site never downloads it.
+const AdminApp = lazy(() => import('./admin/AdminApp'));
+
+// The article renderer pulls in the markdown stack, so it loads on the article
+// route only — a visitor reading the library never downloads it.
+const BlogPost = lazy(() => import('./pages/BlogPost'));
 
 const Home = () => (
   <>
@@ -91,6 +97,7 @@ function Shell() {
           )}>
             {withRail && <SideRail />}
             <div className="min-w-0 flex-1">
+              <Suspense fallback={<div className="min-h-[60vh]" />}>
               <Routes>
                 <Route path="/" element={<Home />} />
                 <Route path="/products" element={<BrowsePage category="Products" title="Products" subtitle="Software, services and gear featured on the channel." />} />
@@ -105,6 +112,7 @@ function Shell() {
                 <Route path="/search" element={<SearchPage />} />
                 <Route path="*" element={<Home />} />
               </Routes>
+              </Suspense>
             </div>
           </main>
           <AdTags />
@@ -124,7 +132,10 @@ export default function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/weback30/*" element={<AdminApp />} />
+        <Route
+          path="/weback30/*"
+          element={<Suspense fallback={<div className="flex min-h-screen items-center justify-center text-sm text-muted-foreground">Loading admin…</div>}><AdminApp /></Suspense>}
+        />
         <Route path="*" element={<ListingsProvider><Shell /></ListingsProvider>} />
       </Routes>
     </BrowserRouter>
