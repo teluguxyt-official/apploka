@@ -1,5 +1,6 @@
 import { Hono } from 'hono';
 import { PUBLIC_PAGES } from '../lib/seo';
+import { AD_HOSTS } from '../lib/ads';
 import { BUILTIN_POSTS, BUILTIN_SLUGS } from '../data/builtin-posts';
 
 /**
@@ -30,6 +31,7 @@ const CSP = [
     'https://www.google-analytics.com',
     'https://6opo.com',
     'https://*.monetag.com',
+    ...AD_HOSTS,
     'https://*.cloudflareinsights.com',
     isDev ? "'unsafe-eval'" : '',
   ].filter(Boolean).join(' '),
@@ -45,9 +47,18 @@ const CSP = [
     'https://*.google-analytics.com',
     'https://*.monetag.com',
     'https://6opo.com',
+    ...AD_HOSTS,
     isDev ? 'ws: wss:' : '',
   ].filter(Boolean).join(' '),
-  "frame-src 'self' https://www.youtube-nocookie.com https://player.vimeo.com https://*.firebaseapp.com https://accounts.google.com https://6opo.com",
+  [
+    "frame-src 'self'",
+    'https://www.youtube-nocookie.com',
+    'https://player.vimeo.com',
+    'https://*.firebaseapp.com',
+    'https://accounts.google.com',
+    'https://6opo.com',
+    ...AD_HOSTS,
+  ].join(' '),
   "worker-src 'self' blob:",
   "manifest-src 'self'",
   "object-src 'none'",

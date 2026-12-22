@@ -1,33 +1,42 @@
 import { useEffect } from 'react';
 import { useSite } from '../data/listings';
+import { AD_TAGS, recordAdHealth } from '@/lib/ads';
 
 /**
- * The site's ad tag. It lives here rather than as a static <script> in index.html
- * for two reasons: it must never load on the admin area, and the admin switch has to
- * be able to turn it off for every visitor, not just the browser doing the toggling.
+ * Injects the site's ad scripts. They live here rather than as static <script>
+ * tags in index.html so the admin switch can turn them off for every visitor
+ * and so /weback30 never loads them: this component is mounted inside the
+ * public shell only.
  *
- * Mounted inside the public shell, so /weback30 can never load it.
+ * Nothing is requested until the saved settings have actually arrived — the
+ * default settings object has ads on, and injecting from it would fire a tag on
+ * every page load even when the switch is off.
  */
-const TAGS = [{ src: 'https://quge5.com/88/tag.min.js', zone: '289313' }];
-
 export default function AdTags() {
-  const { settings } = useSite();
+  const { settings, loading } = useSite();
+  const enabled = !loading && settings.adsEnabled;
 
   useEffect(() => {
-    // Readable from the console (document.documentElement.dataset.ads) so the
-    // admin panel's on/off state can be confirmed against the live page.
-    document.documentElement.dataset.ads = settings.adsEnabled ? 'on' : 'off';
-    if (!settings.adsEnabled) return;
-    for (const tag of TAGS) {
+    document.documentElement.dataset.ads = enabled ? 'on' : 'off';
+    if (!enabled) return;
+
+    const added: HTMLScriptElement[] = [];
+    for (const tag of AD_TAGS) {
+      if (tag.kind !== 'script') continue;
       if (document.querySelector(`script[src="${tag.src}"]`)) continue;
       const el = document.createElement('script');
       el.src = tag.src;
       el.async = true;
-      el.dataset.zone = tag.zone;
       el.dataset.cfasync = 'false';
+      el.dataset.adId = tag.id;
+      el.addEventListener('load', () => recordAdHealth(tag.id, 'loaded'));
+      el.addEventListener('error', () => recordAdHealth(tag.id, 'failed'));
       document.head.appendChild(el);
+      added.push(el);
     }
-  }, [settings.adsEnabled]);
+
+    return () => { added.forEach((el) => el.remove()); };
+  }, [enabled]);
 
   return null;
 }

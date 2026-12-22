@@ -14,6 +14,7 @@ import DisclaimerModal from './components/DisclaimerModal';
 import Footer, { BackToTop } from './components/Footer';
 import TelegramFab from './components/TelegramFab';
 import AdTags from './components/AdTags';
+import AdBanner from './components/AdBanner';
 import BrowsePage from './pages/BrowsePage';
 import ItemDetail from './pages/ItemDetail';
 import Blog from './pages/Blog';
@@ -115,6 +116,7 @@ function Shell() {
               </Suspense>
             </div>
           </main>
+          <AdBanner />
           <AdTags />
           <Footer />
         </div>
