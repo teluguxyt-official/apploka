@@ -1,6 +1,6 @@
 import { Hono } from 'hono';
 import { PUBLIC_PAGES } from '../lib/seo';
-import { ABOUT_POST } from '../data/about-post';
+import { BUILTIN_POSTS, BUILTIN_SLUGS } from '../data/builtin-posts';
 
 /**
  * Edge Worker for App Loka.
@@ -133,12 +133,14 @@ app.get('/sitemap.xml', async (c) => {
     changefreq: ['/privacy', '/disclaimer', '/terms'].includes(p.path) ? 'yearly' : 'daily',
   }));
 
-  entries.push({ loc: `${origin}/blog/${ABOUT_POST.slug}`, lastmod: ABOUT_POST.updatedAt.slice(0, 10), priority: '0.6', changefreq: 'monthly' });
+  for (const post of BUILTIN_POSTS) {
+    entries.push({ loc: `${origin}/blog/${post.slug}`, lastmod: post.updatedAt.slice(0, 10), priority: '0.6', changefreq: 'monthly' });
+  }
 
   try {
     const [items, posts] = await Promise.all([firestoreList('listings'), firestoreList('blogs')]);
     for (const i of items) entries.push({ loc: `${origin}/item/${esc(i.id)}`, lastmod: i.updatedAt, priority: '0.7', changefreq: 'weekly' });
-    for (const p of posts) if (p.slug && p.slug !== ABOUT_POST.slug) entries.push({ loc: `${origin}/blog/${esc(encodeURIComponent(p.slug))}`, lastmod: p.updatedAt, priority: '0.6', changefreq: 'monthly' });
+    for (const p of posts) if (p.slug && !BUILTIN_SLUGS.has(p.slug)) entries.push({ loc: `${origin}/blog/${esc(encodeURIComponent(p.slug))}`, lastmod: p.updatedAt, priority: '0.6', changefreq: 'monthly' });
   } catch {
     // A Firestore hiccup still leaves a valid sitemap for the static pages.
   }

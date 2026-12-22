@@ -1,7 +1,7 @@
 import { createContext, ReactNode, useContext, useEffect, useMemo, useState } from 'react';
 import { collection, doc, onSnapshot, query, where } from 'firebase/firestore';
 import { db } from '../lib/firebase';
-import { ABOUT_POST } from './about-post';
+import { BUILTIN_POSTS } from './builtin-posts';
 import { defaultSeo, SeoConfig, toSeo } from '../lib/seo';
 import { Blog, defaultSettings, Listing, RatingDoc, Settings, StatDoc, toBlog, toListing, toSettings, withRating } from '../lib/schema';
 
@@ -43,10 +43,11 @@ export function ListingsProvider({ children }: { children: ReactNode }) {
     const s = settings ?? defaultSettings;
     const loading = raw === null || blogs === null || settings === null;
     if (s.maintenanceEnabled) return { listings: [], blogs: [], settings: s, seo, loading, error };
-    // The built-in "about this website" article fills the blog until an admin
-    // publishes a post with the same slug, which then replaces it.
+    // Built-in articles fill the blog from day one. A post published from the
+    // admin panel with the same slug shadows the built-in one.
     const published = blogs ?? [];
-    const allBlogs = published.some((b) => b.slug === ABOUT_POST.slug) ? published : [...published, ABOUT_POST];
+    const shadowed = new Set(published.map((b) => b.slug));
+    const allBlogs = [...published, ...BUILTIN_POSTS.filter((p) => !shadowed.has(p.slug))];
     return {
       listings: (raw ?? []).map((l) => ({ ...withRating(l, ratings), views: stats[l.id]?.views ?? 0, opens: stats[l.id]?.opens ?? 0, websiteClicks: stats[l.id]?.websiteClicks ?? 0, howtoClicks: stats[l.id]?.howtoClicks ?? 0 })),
       blogs: allBlogs.sort((a, b) => (b.publishDate || b.updatedAt).localeCompare(a.publishDate || a.updatedAt)),
