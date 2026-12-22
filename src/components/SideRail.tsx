@@ -13,7 +13,7 @@ const link = ({ isActive }: { isActive: boolean }) =>
 const heading = 'px-3 pb-2 pt-6 text-[10px] font-semibold uppercase tracking-[0.24em] text-foreground/35 first:pt-0';
 
 /** Where the rail parks below the header once it has reached the top of the column. */
-const REST_TOP = 100;
+const REST_TOP = 88;
 
 /**
  * Minimal desktop sidebar.

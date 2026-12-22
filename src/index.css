@@ -148,16 +148,11 @@
       radial-gradient(60rem 34rem at 100% 110%, hsl(var(--primary) / 0.16), transparent 65%),
       linear-gradient(160deg, hsl(var(--frame-from)), hsl(var(--frame-to)) 70%);
   }
+  /* Full-bleed page: the site fills the viewport — no outer frame, padding or border. */
   .stage {
     position: relative;
     overflow: clip;
     background: hsl(var(--background));
-    border: 1px solid hsl(var(--foreground) / 0.08);
-    border-radius: 28px;
-    box-shadow: 0 40px 120px -40px hsl(var(--foreground) / 0.35);
-  }
-  @media (max-width: 767px) {
-    .stage { border-radius: 0; border-inline: 0; box-shadow: none; }
   }
 
   /* ---- Typography -------------------------------------------------------- */

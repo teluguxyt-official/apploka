@@ -1,5 +1,6 @@
 import { Hono } from 'hono';
 import { PUBLIC_PAGES } from '../lib/seo';
+import { ABOUT_POST } from '../data/about-post';
 
 /**
  * Edge Worker for App Loka.
@@ -61,7 +62,7 @@ const SECURITY_HEADERS: Record<string, string> = {
   'X-Content-Type-Options': 'nosniff',
   'X-Frame-Options': 'SAMEORIGIN',
   'Referrer-Policy': 'strict-origin-when-cross-origin',
-  'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=()',
   'Cross-Origin-Opener-Policy': 'same-origin-allow-popups',
   'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
   'Content-Security-Policy': CSP,
@@ -132,10 +133,12 @@ app.get('/sitemap.xml', async (c) => {
     changefreq: ['/privacy', '/disclaimer', '/terms'].includes(p.path) ? 'yearly' : 'daily',
   }));
 
+  entries.push({ loc: `${origin}/blog/${ABOUT_POST.slug}`, lastmod: ABOUT_POST.updatedAt.slice(0, 10), priority: '0.6', changefreq: 'monthly' });
+
   try {
     const [items, posts] = await Promise.all([firestoreList('listings'), firestoreList('blogs')]);
     for (const i of items) entries.push({ loc: `${origin}/item/${esc(i.id)}`, lastmod: i.updatedAt, priority: '0.7', changefreq: 'weekly' });
-    for (const p of posts) if (p.slug) entries.push({ loc: `${origin}/blog/${esc(encodeURIComponent(p.slug))}`, lastmod: p.updatedAt, priority: '0.6', changefreq: 'monthly' });
+    for (const p of posts) if (p.slug && p.slug !== ABOUT_POST.slug) entries.push({ loc: `${origin}/blog/${esc(encodeURIComponent(p.slug))}`, lastmod: p.updatedAt, priority: '0.6', changefreq: 'monthly' });
   } catch {
     // A Firestore hiccup still leaves a valid sitemap for the static pages.
   }

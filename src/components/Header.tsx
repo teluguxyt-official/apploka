@@ -93,8 +93,8 @@ export default function Header() {
       {/* Fixed chrome: it sits outside the smoothed content so it never scrolls away. */}
       <header
         className={cn(
-          'fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)] transition-colors duration-300 md:left-5 md:right-5 md:top-5',
-          solid ? 'border-b border-foreground/[0.08] bg-background/85 backdrop-blur-xl md:rounded-t-[26px]' : 'border-b border-transparent bg-transparent',
+          'fixed inset-x-0 top-0 z-50 pt-[env(safe-area-inset-top)] transition-colors duration-300',
+          solid ? 'border-b border-foreground/[0.08] bg-background/85 backdrop-blur-xl' : 'border-b border-transparent bg-transparent',
         )}
       >
         <div className="relative mx-auto flex h-16 max-w-6xl items-center gap-3 px-4 md:h-[76px] md:gap-4 md:px-8">

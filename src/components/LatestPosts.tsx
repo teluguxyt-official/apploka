@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from '@/components/icons';
 import { useSite } from '../data/listings';
-import { PostCard } from '../pages/Blog';
+import PostCard from './PostCard';
 import Reveal from './Reveal';
 
 export default function LatestPosts() {

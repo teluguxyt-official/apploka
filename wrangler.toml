@@ -10,3 +10,6 @@ main = "src/server/index.ts"
 directory = "./dist/client"
 binding = "ASSETS"
 not_found_handling = "single-page-application"
+# Every request goes through the Worker first, so the security headers reach HTML
+# and static assets too — not only the routes the Worker answers itself.
+run_worker_first = true

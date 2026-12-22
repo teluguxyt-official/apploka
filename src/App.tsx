@@ -83,7 +83,7 @@ function Shell() {
     <>
       <Header />
       <SmoothScroll>
-        <div className="stage flex min-h-screen flex-col pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:min-h-[calc(100vh-2.5rem)] md:pb-0">
+        <div className="stage flex min-h-screen flex-col pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:pb-0">
           <StaticSeo pathname={pathname} />
           <main key={pathname} className={cn(
             withRail ? 'page-fade mx-auto flex w-full max-w-6xl flex-1 gap-0 lg:px-6' : 'page-fade flex flex-1 flex-col',

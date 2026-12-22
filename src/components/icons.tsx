@@ -6,6 +6,7 @@
  * never straight from the icon package.
  */
 export {
+  ArrowCounterClockwise,
   ArrowLeft,
   ArrowRight,
   ArrowSquareOut,
@@ -16,6 +17,7 @@ export {
   CaretLeft,
   CaretRight,
   ChatCircle,
+  Clock,
   Check,
   CircleNotch,
   Copy,
@@ -31,6 +33,7 @@ export {
   House,
   Image,
   InstagramLogo,
+  ListBullets,
   Lock,
   MagnifyingGlass,
   Moon,

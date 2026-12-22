@@ -65,7 +65,7 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <div id="smooth-wrapper" className="page-frame md:p-5">
+    <div id="smooth-wrapper" className="page-frame">
       <div id="smooth-content">{children}</div>
     </div>
   );

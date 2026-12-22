@@ -17,23 +17,26 @@ export const badgeClass: Record<string, string> = {
   Blog: 'text-emerald-500',
 };
 
-const open = (url: string) => window.open(url, '_blank', 'noopener,noreferrer');
-
-export function Action({ href, icon: Icon, label, primary, onClick }: {
+export function Action({ href, icon: Icon, label, primary, className, onClick }: {
   href: string;
   icon: Icon;
   label: string;
   primary?: boolean;
+  className?: string;
   onClick?: () => void;
 }) {
   return (
-    <button onClick={() => { onClick?.(); open(href); }} className={cn(primary ? 'btn-red' : 'btn-line', 'min-w-0')}>
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      onClick={onClick}
+      className={cn(primary ? 'btn-red' : 'btn-line', 'min-w-0', className)}
+    >
       <Icon weight="fill" className="h-3.5 w-3.5 shrink-0" />{label}
-    </button>
+    </a>
   );
 }
-
-const iconBtn = 'flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-foreground/10 bg-background/60 text-foreground/65 transition-all duration-300 hover:border-primary/60 hover:text-primary';
 
 export default function ItemCard({ item }: { item: Listing }) {
   const label = labelOf(item);
@@ -87,24 +90,22 @@ export default function ItemCard({ item }: { item: Listing }) {
         </div>
 
         {hasActions && (
-          <div className="mt-3 flex gap-2">
+          <div className="mt-3 flex flex-wrap gap-2">
             {primaryHref && (
-              <button
-                onClick={() => { toast.success(`Opening ${item.title} download`); open(primaryHref); }}
-                className="btn-red btn-sm min-w-0 flex-1"
-              >
-                <DownloadSimple weight="fill" className="h-3.5 w-3.5 shrink-0" />Download
-              </button>
+              <Action
+                href={primaryHref}
+                icon={DownloadSimple}
+                label={item.downloadUrl ? 'Download' : 'Play now'}
+                primary
+                className="btn-sm flex-1"
+                onClick={() => toast.success(`Opening ${item.title} ${item.downloadUrl ? 'download' : 'play link'}`)}
+              />
             )}
             {item.websiteUrl && (
-              <a href={item.websiteUrl} target="_blank" rel="noopener noreferrer" aria-label={`${item.title} website`} title="Website" className={iconBtn}>
-                <ArrowSquareOut className="h-4 w-4" />
-              </a>
+              <Action href={item.websiteUrl} icon={ArrowSquareOut} label="Website" className="btn-sm flex-1" />
             )}
             {item.howToUrl && (
-              <a href={item.howToUrl} target="_blank" rel="noopener noreferrer" aria-label={`How to use ${item.title}`} title="How to use" className={iconBtn}>
-                <PlayCircle weight="fill" className="h-4 w-4" />
-              </a>
+              <Action href={item.howToUrl} icon={PlayCircle} label="How to use" className="btn-sm flex-1" />
             )}
           </div>
         )}
