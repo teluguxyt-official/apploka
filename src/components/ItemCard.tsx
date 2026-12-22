@@ -4,6 +4,7 @@ import { toast } from 'sonner';
 import { Link } from 'react-router-dom';
 import { Listing, labelOf } from '../data/listings';
 import { downloadText } from '../lib/schema';
+import { safeHref } from '../lib/safe-link';
 import { cn } from '@/lib/utils';
 import SmartImage, { Monogram } from './SmartImage';
 
@@ -25,11 +26,14 @@ export function Action({ href, icon: Icon, label, primary, className, onClick }:
   className?: string;
   onClick?: () => void;
 }) {
+  // Only http(s) targets are ever linked; an unsafe value renders nothing.
+  const target = safeHref(href);
+  if (!target) return null;
   return (
     <a
-      href={href}
+      href={target}
       target="_blank"
-      rel="noopener noreferrer"
+      rel="noopener noreferrer nofollow ugc"
       onClick={onClick}
       className={cn(primary ? 'btn-red' : 'btn-line', 'min-w-0', className)}
     >
@@ -102,7 +106,7 @@ export default function ItemCard({ item }: { item: Listing }) {
               />
             )}
             {item.websiteUrl && (
-              <Action href={item.websiteUrl} icon={ArrowSquareOut} label="Website" className="btn-sm flex-1" />
+              <Action href={item.websiteUrl} icon={ArrowSquareOut} label="Website" primary className="btn-sm flex-1" />
             )}
             {item.howToUrl && (
               <Action href={item.howToUrl} icon={PlayCircle} label="How to use" className="btn-sm flex-1" />

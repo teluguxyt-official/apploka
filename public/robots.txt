@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /weback30
+
+Sitemap: https://apploka.vercel.app/sitemap.xml

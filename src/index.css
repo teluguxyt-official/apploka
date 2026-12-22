@@ -133,6 +133,7 @@
     @apply font-sans antialiased text-foreground;
     background: hsl(var(--frame-to));
     font-feature-settings: 'ss01', 'cv11';
+    touch-action: manipulation;
   }
   h1, h2, h3 { letter-spacing: -0.025em; }
   ::selection { background: hsl(var(--primary) / 0.85); color: #fff; }
@@ -299,3 +300,15 @@
 /* ---- ScrollSmoother wrapper ---------------------------------------------- */
 #smooth-wrapper { overflow: hidden; }
 #smooth-content { will-change: transform; }
+
+/* ---- Mobile: never zoom the page ----------------------------------------- */
+/* Form fields below 16px make iOS Safari zoom the page when they are focused;
+   one tap must never scale the layout. */
+@media (max-width: 767px) {
+  input,
+  textarea,
+  select,
+  .input {
+    font-size: 16px;
+  }
+}

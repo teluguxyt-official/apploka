@@ -13,6 +13,7 @@ import SmartImage, { Monogram } from '../components/SmartImage';
 import MediaCarousel, { toMedia } from '../components/MediaCarousel';
 import Reveal from '../components/Reveal';
 import { downloadText, fmtCount } from '../lib/schema';
+import { hostOf } from '../lib/safe-link';
 import { cn } from '@/lib/utils';
 
 function Recommended({ item, all }: { item: Listing; all: Listing[] }) {
@@ -79,15 +80,32 @@ export default function ItemDetail() {
     ['Downloads', dl],
     ['Release date', item.releaseDate && new Date(item.releaseDate).toLocaleDateString(undefined, { dateStyle: 'medium' })],
   ].filter(([, v]) => v) as [string, string][];
+  const shareUrl = `${siteOrigin(seo)}/item/${item.id}`;
+  const shareText = [
+    `${item.title} (${label}${item.ratingCount ? ` · ★ ${item.rating.toFixed(1)}/5` : ''})`,
+    item.description.slice(0, 160),
+    [dlUrl && 'Download', item.websiteUrl && 'Website', item.howToUrl && 'How to Use'].filter(Boolean).join(' · '),
+  ].filter(Boolean).join('\n');
+  const shareMeta = [label, item.ratingCount ? `★ ${item.rating.toFixed(1)} (${item.ratingCount})` : '', item.platform, dl].filter(Boolean).join(' · ');
+  const destination = hostOf(dlUrl);
 
   return (
     <div className="mx-auto max-w-4xl px-5 pb-4 pt-8 md:px-8 md:pt-12">
-      <Link
-        to={typePath[item.category] ?? '/'}
-        className="inline-flex items-center gap-2 rounded-full border border-foreground/10 bg-background/60 py-2 pl-2.5 pr-4 text-[11px] font-medium uppercase tracking-[0.18em] text-foreground/60 backdrop-blur transition-colors hover:border-primary/50 hover:text-foreground"
-      >
-        <ArrowLeft weight="bold" className="h-3.5 w-3.5" />Back to {item.category}
-      </Link>
+      <div className="flex items-center justify-between gap-3">
+        <Link
+          to={typePath[item.category] ?? '/'}
+          className="inline-flex items-center gap-2 rounded-full border border-foreground/10 bg-background/60 py-2 pl-2.5 pr-4 text-[11px] font-medium uppercase tracking-[0.18em] text-foreground/60 backdrop-blur transition-colors hover:border-primary/50 hover:text-foreground"
+        >
+          <ArrowLeft weight="bold" className="h-3.5 w-3.5" />Back to {item.category}
+        </Link>
+        <ShareButton
+          url={shareUrl}
+          image={item.icon || item.image}
+          title={`${item.title} — ${settings.siteName}`}
+          meta={shareMeta}
+          text={shareText}
+        />
+      </div>
 
       {/* Banner */}
       <div className="relative mt-6 aspect-[16/9] overflow-hidden rounded-3xl border border-foreground/10 bg-muted sm:aspect-[21/9]">
@@ -134,19 +152,17 @@ export default function ItemDetail() {
                   onClick={() => toast.success(`Opening ${item.title} download`)} />
               )}
               {item.websiteUrl && (
-                <Action href={item.websiteUrl} icon={GlobeHemisphereWest} label="Website" primary={!dlUrl} />
+                <Action href={item.websiteUrl} icon={GlobeHemisphereWest} label="Website" primary />
               )}
               {item.howToUrl && (
                 <Action href={item.howToUrl} icon={PlayCircle} label="How to use" />
               )}
             </div>
-            <div className="flex items-center gap-3 md:justify-end">
-              <ShareButton url={`${siteOrigin(seo)}/item/${item.id}`} image={item.icon || item.image}
-                title={`${item.title} — ${settings.siteName}`} meta={[label, item.ratingCount ? `★ ${item.rating.toFixed(1)} (${item.ratingCount})` : '', item.platform, dl].filter(Boolean).join(' · ')}
-                text={[`${item.title} (${label}${item.ratingCount ? ` · ★ ${item.rating.toFixed(1)}/5` : ''})`, item.description.slice(0, 160),
-                  [dlUrl && 'Download', item.websiteUrl && 'Website', item.howToUrl && 'How to Use'].filter(Boolean).join(' · ')].filter(Boolean).join('\n')} />
-              {live && dlUrl && <span className="text-xs text-muted-foreground">Opens the original source.</span>}
-            </div>
+            {destination && (
+              <span className="text-xs text-muted-foreground md:text-right">
+                Opens on <span className="font-medium text-foreground/70">{destination}</span> in a new tab. We never host the file.
+              </span>
+            )}
           </div>
         )}
       </div>

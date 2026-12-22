@@ -2,7 +2,7 @@
 <html lang="en" class="dark">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
     <meta name="color-scheme" content="dark light" />
     <meta name="theme-color" content="#0a0d16" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#f6f3ee" media="(prefers-color-scheme: light)" />
@@ -10,6 +10,8 @@
     <meta name="description" content="App Loka: curated apps, games, products and guides with safe links, real ratings and how-to videos." />
     <meta name="application-name" content="App Loka" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href="https://apploka.vercel.app/" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/favicon.png" />
 
@@ -24,12 +26,16 @@
 
     <meta property="og:site_name" content="App Loka" />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="https://apploka.vercel.app/" />
     <meta property="og:title" content="App Loka — Apps, Games &amp; Products" />
     <meta property="og:description" content="Curated apps, games, products and guides with safe links, real ratings and how-to videos." />
-    <meta property="og:image" content="/app-loka-logo-ondark.png" />
+    <meta property="og:image" content="https://apploka.vercel.app/app-loka-logo-ondark.png" />
+    <meta property="og:image:alt" content="App Loka" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="App Loka — Apps, Games &amp; Products" />
     <meta name="twitter:description" content="Curated apps, games, products and guides with safe links, real ratings and how-to videos." />
+    <meta name="twitter:image" content="https://apploka.vercel.app/app-loka-logo-ondark.png" />
 
     <script type="application/ld+json">
       {
@@ -37,19 +43,24 @@
         "@graph": [
           {
             "@type": "WebSite",
+            "@id": "https://apploka.vercel.app/#website",
             "name": "App Loka",
             "alternateName": "App Loka",
+            "url": "https://apploka.vercel.app/",
             "inLanguage": "en",
+            "publisher": { "@id": "https://apploka.vercel.app/#organization" },
             "potentialAction": {
               "@type": "SearchAction",
-              "target": { "@type": "EntryPoint", "urlTemplate": "/search?q={search_term_string}" },
+              "target": { "@type": "EntryPoint", "urlTemplate": "https://apploka.vercel.app/search?q={search_term_string}" },
               "query-input": "required name=search_term_string"
             }
           },
           {
             "@type": "Organization",
+            "@id": "https://apploka.vercel.app/#organization",
             "name": "App Loka",
-            "logo": "/favicon.png"
+            "url": "https://apploka.vercel.app/",
+            "logo": { "@type": "ImageObject", "url": "https://apploka.vercel.app/app-loka-logo-ondark.png" }
           }
         ]
       }

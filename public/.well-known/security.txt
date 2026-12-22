@@ -1,0 +1,5 @@
+# Security contact for App Loka
+Contact: https://github.com/teluguxyt-official/apploka
+Preferred-Languages: en
+Canonical: https://apploka.vercel.app/.well-known/security.txt
+Expires: 2027-12-31T00:00:00.000Z

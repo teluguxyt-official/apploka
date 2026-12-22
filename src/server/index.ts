@@ -88,9 +88,10 @@ app.get('/api/health', (c) => c.json({ ok: true, service: 'apploka' }, 200, { 'C
 app.get('/.well-known/security.txt', (c) => {
   const body = [
     '# Security contact for App Loka',
-    'Contact: https://github.com/apploka',
+    'Contact: https://github.com/teluguxyt-official/apploka',
     'Preferred-Languages: en',
-    'Canonical: /.well-known/security.txt',
+    'Canonical: https://apploka.vercel.app/.well-known/security.txt',
+    'Expires: 2027-12-31T00:00:00.000Z',
     '',
   ].join('\n');
   return c.text(body, 200, { 'Content-Type': 'text/plain; charset=utf-8' });
